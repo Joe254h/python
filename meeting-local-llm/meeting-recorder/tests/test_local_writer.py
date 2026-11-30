@@ -276,6 +276,7 @@ def test_switch_on_script(tmp_path, newline, capsys, monkeypatch):
     patched = (root / "services.py").read_bytes().decode()
     assert patched.count("\r\n") == (patched.count("\n") if newline == "\r\n" else 0)
     assert (root / "services.py.before-local").read_bytes().decode() == SERVICES.replace("\n", newline)
+    assert not (root / ".env.before-local").exists()  # never copy the file that holds the keys
     env = (root / ".env").read_text()
     assert "OPENROUTER_API_KEY=sk-or-x" in env and "REPORT_WRITER=local" in env
 

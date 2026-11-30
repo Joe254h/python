@@ -4,8 +4,8 @@ Run it once from the meeting-recorder folder, next to local_writer.py:
 
     python enable_local_reports.py
 
-It adds a short block to the end of services.py and sets REPORT_WRITER=local in .env,
-keeping a copy of each file as <name>.before-local. It does not depend on the rest of
+It adds a short block to the end of services.py (keeping a copy as
+services.py.before-local) and sets REPORT_WRITER=local in .env. It does not depend on the rest of
 services.py, so it works on versions of the app that have changed since. Running it again
 is safe. To go back to OpenRouter, set REPORT_WRITER=openrouter in .env.
 """
@@ -39,10 +39,13 @@ def read(path: Path) -> tuple[str, str]:
     return raw.replace("\r\n", "\n"), newline
 
 
-def save(path: Path, text: str, newline: str) -> None:
-    backup = path.with_name(path.name + ".before-local")
-    if path.is_file() and not backup.exists():
-        shutil.copy2(path, backup)
+def save(path: Path, text: str, newline: str, backup: bool = True) -> None:
+    # .env holds API keys, so it is never copied: a copy named .env.<anything> is not
+    # covered by .gitignore and would be published by "git add .". Its change is only
+    # added lines, which are easy to delete.
+    copy = path.with_name(path.name + ".before-local")
+    if backup and path.is_file() and not copy.exists():
+        shutil.copy2(path, copy)
     path.write_bytes(text.replace("\n", newline).encode("utf-8"))
 
 
@@ -73,7 +76,7 @@ def main(root: Path = HERE) -> int:
             env_text = re.sub(r"(?m)^REPORT_WRITER=.*$", "REPORT_WRITER=local", env_text)
         else:
             env_text = env_text.rstrip("\n") + "\n" + ENV_LINES
-        save(env, env_text, env_nl)
+        save(env, env_text, env_nl, backup=False)
         changed.append(".env")
 
     if changed:

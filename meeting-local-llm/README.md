@@ -8,8 +8,8 @@
   is read in parts first (the app shows "reading part 2 of 6"), then the report is written
   from the notes with your own template, vocabulary and instructions.
 - `enable_local_reports.py` switches the app over. It adds a short block to the end of
-  `services.py` and sets `REPORT_WRITER=local` in `.env`, keeping a copy of each as
-  `<name>.before-local`. It doesn't depend on the rest of `services.py`, so it works on
+  `services.py` (keeping a copy as `services.py.before-local`) and sets
+  `REPORT_WRITER=local` in `.env`. It never copies `.env`, which holds your API keys. It doesn't depend on the rest of `services.py`, so it works on
   copies of the app that have changed since the GitHub version.
 
 From the `meeting-recorder` folder:
