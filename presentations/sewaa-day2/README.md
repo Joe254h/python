@@ -3,7 +3,7 @@
 Session deck for Tuesday 1 December 2026, 10:30–13:00, Onomo Hotel, Kigali
 (METEO RWANDA with ICPAC).
 
-- `Joel_Nyongesa_SEWAA_Day2_Data_QC_Preprocessing.pptx` is the editable deck: 30 slides with speaker notes on every slide.
+- `Joel_Nyongesa_SEWAA_Day2_Data_QC_Preprocessing.pptx` is the editable deck, written in plain language for forecasters: 27 main slides plus 4 backup slides (training sample, scaling-file rules, a starter Python check script), with a speaker talk track in the notes of every slide.
 - `Joel_Nyongesa_SEWAA_Day2_Data_QC_Preprocessing.pdf` is a backup copy for presenting.
 - `source/build.js` regenerates the deck (pptxgenjs), and `source/rwanda_elev.py` draws the Rwanda elevation map.
 
