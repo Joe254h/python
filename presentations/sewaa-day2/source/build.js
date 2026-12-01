@@ -357,7 +357,7 @@ async function build() {
   ];
   s.addTable(rows, { x: X0, y: 1.55, w: CW, colW: [2.65, 3.0, 3.95, 2.533], rowH: [0.5, 0.82, 0.82, 0.82, 0.82, 0.82],
     fontSize: 15, color: INK, valign: "middle", border: { type: "solid", pt: 0.75, color: "D5DEE6" }, margin: [0.05, 0.1, 0.05, 0.1] });
-  txt(s, "The code already answers questions 1 and 2. Questions 3 to 5 are what we can add together for Rwanda.",
+  txt(s, "The code already answers question 1 and part of question 2. Questions 3 to 5 are what we can add together for Rwanda.",
     { x: X0, y: 6.3, w: CW, h: 0.4, fontSize: 14, italic: true, color: SLATE });
   s.addNotes(
     "Five questions, from the simplest to the most detailed. Is the file complete? Is the value possible? Do related values agree? " +
@@ -661,11 +661,11 @@ async function build() {
       "Tries three download sites in turn and only accepts a complete file",
       "If none works, no forecast is made that day: better no forecast than a wrong one"],
     ["MdBlock", "Some values in a forecast map are empty",
-      "Skips the day if rain, or many maps, are empty. A few empty values are filled in, and the problem is written to the log",
+      "In the CHIRPS and RFE runs: skips the day if rain, or many maps, are empty. A few empty values are filled in, and the problem is written to the log",
       "Example: on 28 January 2024 both wind maps arrived empty"],
-    ["MdSatelliteAlt", "The observed rain has gaps",
-      "Leaves those places out when teaching the model and when scoring it",
-      "Missing observations are never invented"],
+    ["MdSatelliteAlt", "Satellite rain is blank over water",
+      "Sets those blanks to 0 (no rain) for CHIRPS and RFE",
+      "Gauge gaps are different: never fill the rain you check against"],
   ];
   lanes.forEach(([ic, trig, act, out], i) => {
     const y = 1.8 + i * 1.62;
@@ -682,10 +682,10 @@ async function build() {
   s.addNotes(
     "The system already protects itself in three ways. If a forecast file cannot be downloaded properly from any of its three sources, it makes no forecast that day. Better no forecast than a wrong one. " +
     "If some values inside a forecast map are empty, it skips the day when the problem is serious, for example when rain itself is empty. Otherwise it fills the few empty values and writes a warning to the log. " +
-    "If the observed rain has gaps, those places are simply left out. " +
+    "Satellite rain from CHIRPS and RFE is blank over lakes and sea; those blanks are set to zero, meaning no rain. Gauge gaps are a different matter, as the next slide shows. " +
     "If asked for the detail: run_forecast.py tries the Oxford, megacorr and ICPAC data portal mirrors. The empty-value check is sanitise_fcst_input() in data.py: a map more than 90% empty counts as dead, and the day is skipped if rain, the climatology, or more than a third of the maps are dead. " +
     "That check currently runs in the CHIRPS and RFE scoring path (forecast_date_MW.py), not yet in the IMERG forecast script, which is a possible improvement for Thursday's discussion. " +
-    "One exception for observed-rain gaps: the FSS score fills them with zero.");
+    "Detail: dataset_config.py sets truth_nan_to_zero for CHIRPS and RFE; IMERG blanks are left as they are.");
 
   // ------------------------------------------------------------ 18 station gaps
   s = content("Missing data", "Filling gaps at gauges: match the method to the weather");
@@ -816,7 +816,7 @@ async function build() {
     valGridLine: { color: "E3E9EE", size: 0.75 }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 60,
   });
   [["Cut many pieces, 128 × 128 grid boxes each, from every training day (2018–2021)"],
-   ["Throw away any piece with even one missing observation"],
+   ["Each piece pairs the IFS inputs with the observed rain for the same place and day"],
    ["Sort the pieces from dry to wet"],
    ["Pick wet pieces more often than they happen in nature, so the model learns about rain"]].forEach(([t], i) => {
     const y = 1.6 + i * 0.95;
