@@ -1,0 +1,228 @@
+WILLINGNESS TO PAY, DEMAND AND REVENUE
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 21 December 2026, 19:07
+
+==============================================================================
+1.  THE PAYMENT CARD   (G1)
+==============================================================================
+Respondents were read nine fee levels and said, for each, whether they would
+definitely use the service, might use it, or would not use it. Definite and
+possible uptake are kept apart throughout, as the proposal requires:
+stated intention overstates behaviour, and 'might' overstates it most.
+
+1.1  Uptake at each fee
+-----------------------
+  Fee KES     Definite    Might  Would not    % definite % def + might
+  ----------------------------------------------------------------------
+  20               310       11         17         91.7%         95.0%
+  30               299       19         20         88.5%         94.1%
+  50               285       24         29         84.3%         91.4%
+  70               234       42         62         69.2%         81.7%
+  100              170       78         90         50.3%         73.4%
+  130               47       88        203         13.9%         39.9%
+  150               32       56        250          9.5%         26.0%
+  200                8       15        315          2.4%          6.8%
+  250                4       15        319          1.2%          5.6%
+
+1.2  Where demand breaks
+------------------------
+  Largest fall in definite uptake: from KES 100 to KES 130, 36.4 points
+
+    KES  20 to  30     -3.2 points
+    KES  30 to  50     -4.2 points
+    KES  50 to  70    -15.1 points
+    KES  70 to 100    -18.9 points
+    KES 100 to 130    -36.4 points
+    KES 130 to 150     -4.4 points
+    KES 150 to 200     -7.1 points
+    KES 200 to 250     -1.2 points
+
+  Definite uptake holds above 80 per cent to KES 50, is at 50 per cent
+  at KES 100, then collapses. This is the single most important number in the
+  study for setting the fee: the service can be priced at KES 100 and keep
+  half the market, or at KES 50 and keep five in six, but above KES 100 demand
+  falls away sharply.
+
+1.3  Consistency of the ladder
+------------------------------
+  Responses that become more willing at a higher fee: 28 of 338 (8.3%)
+
+  A payment card should be weakly monotone: nobody who refuses KES 70 should
+  accept KES 100. Reversals indicate the question was misunderstood or that
+  the respondent was anchoring on the amounts rather than their own budget.
+
+  Excluding the 28 inconsistent respondents:
+  Fee KES        % definite  % def + might
+  20                  97.7%          98.7%
+  30                  93.9%          97.1%
+  50                  88.4%          93.2%
+  70                  71.9%          82.3%
+  100                 50.0%          71.6%
+  130                 11.6%          38.1%
+  150                  7.4%          23.9%
+  200                  1.6%           6.1%
+  250                  0.6%           5.2%
+
+  The curve barely moves, so the inconsistent responses are not driving
+  the result and all respondents are retained in what follows.
+
+==============================================================================
+2.  STATED MAXIMUM   (G2)
+==============================================================================
+  n = 338   median KES 100   mean KES 91   IQR KES 50 to 100
+
+  Distribution:
+    KES 20 or less     13     3.8%
+    KES 21 to 30       13     3.8%
+    KES 31 to 50       79    23.4%
+    KES 51 to 70       34    10.1%
+    KES 71 to 100     150    44.4%
+    KES 101 to 150     38    11.2%
+    KES over 150       11     3.3%
+
+2.1  Agreement between the stated maximum and the ladder
+--------------------------------------------------------
+  Both answered: 328
+  Correlation (Spearman): 0.716
+  Stated maximum exceeds the highest fee accepted on the card: 85 (25.9%)
+  Stated maximum below it:                                    57 (17.4%)
+  The two agree exactly:                                      186 (56.7%)
+
+  The two measures are strongly related but not identical, which is expected:
+  a card prompts with amounts and an open question does not.
+
+==============================================================================
+3.  DEMAND AND REVENUE SCHEDULE   (input to the costing framework)
+==============================================================================
+Monthly revenue per 100 eligible traders at each fee, over 22 trading days,
+using days of intended use where given. Definite uptake is the planning case
+and definite-plus-possible the optimistic bound.
+
+  Median days per week respondents say they would use the service: 6 of 6
+  Attendance assumed at 6 days a week, 26 a month.
+
+  Fee KES     % definite  users per 100   revenue KES/mo      upper bound
+  ------------------------------------------------------------------------
+  20               91.7%             92           47,684           49,400
+  30               88.5%             88           69,030           73,398
+  50               84.3%             84          109,590          118,820
+  70               69.2%             69          125,944          148,694
+  100              50.3%             50          130,780          190,840
+  130              13.9%             14           46,982          134,862
+  150               9.5%             10           37,050          101,400
+  200               2.4%              2           12,480           35,360
+  250               1.2%              1            7,800           36,400
+
+  Revenue is maximised at KES 100 per child per day, because the fall in
+  uptake above KES 100 more than offsets the higher fee. A county aiming to
+  recover the most cost per place should not price above that point, and a
+  county aiming for coverage should price below it.
+
+  These figures are revenue per 100 eligible traders, not per 100 children, and
+  they take no account of capacity. They feed the occupancy and sensitivity
+  analysis in Table 3.3 rather than replacing it.
+
+==============================================================================
+4.  WHO PAYS AND HOW   (G3, G4, G10, G11)
+==============================================================================
+
+Who would decide about paying
+-----------------------------
+  Would discuss and agree together              120    48.2%
+  Decide / pay myself                           112    45.0%
+  Spouse / partner would decide                  17     6.8%
+
+Preferred payment frequency
+---------------------------
+  Per day                                       281    83.1%
+  Per week                                       25     7.4%
+  Per month                                      21     6.2%
+  Per month with a discount                      11     3.3%
+
+Preferred payment method
+------------------------
+  M-Pesa, daily                                 141    41.7%
+  Cash, daily                                   140    41.4%
+  M-Pesa, weekly or monthly                      44    13.0%
+  Other                                           4     1.2%
+  Added to the market fee I already pay           3     0.9%
+  Collected by the market traders' committee      3     0.9%
+  Deducted by my sacco or group                   3     0.9%
+
+Willingness to pay in advance
+-----------------------------
+  No, only day by day                           232    68.6%
+  Yes, a week in advance                         64    18.9%
+  Yes, a month in advance                        41    12.1%
+  Don't know                                      1     0.3%
+
+  Daily payment was rated important by three quarters of traders in E1 and the
+  frequency answers above say the same. A monthly-fee model would exclude
+  traders whose income arrives daily, which is most of them.
+
+==============================================================================
+5.  A MARKET-WIDE SURCHARGE   (G12)
+==============================================================================
+
+Would support a surcharge on all traders
+----------------------------------------
+  Support                                       156    46.2%
+  Strongly support                               87    25.7%
+  Oppose                                         68    20.1%
+  Strongly oppose                                20     5.9%
+  Don't know                                      7     2.1%
+
+  Maximum surcharge acceptable: n = 243, median KES 50, IQR KES 50 to 100
+  Support or strongly support: 73.4% of the 331 who gave a view.
+  Oppose or strongly oppose:   26.6%
+
+  This is a cross-subsidy option: every trader pays a little so that parents
+  pay little or nothing. It matters because it is the only financing route in
+  the instrument that does not depend on the parent fee, and the parent fee
+  cannot on its own cover a service at the quality traders say they want.
+
+==============================================================================
+6.  EXPECTED EFFECT ON TRADING   (G8, G9)
+==============================================================================
+
+G8a(i). Days you trade per week: more, the same, or fewer?
+----------------------------------------------------------
+  Same                        274    81.1%
+  More                         61    18.0%
+  Don't know                    2     0.6%
+  Fewer / Less                  1     0.3%
+
+G8b(i). Hours you trade per day: more, the same, or fewer?
+----------------------------------------------------------
+  Same                        188    55.6%
+  More                        148    43.8%
+  Don't know                    2     0.6%
+
+G8c(i). Money you take home in a normal week: more, the same, or less?
+----------------------------------------------------------------------
+  More                        253    74.9%
+  Same                         59    17.5%
+  Don't know                   23     6.8%
+  Fewer / Less                  3     0.9%
+
+Size of the expected change
+---------------------------
+  G8a(ii). If more: How many more days per n= 61  median 1  IQR 1 to 3
+  G8b(ii). If more: How many more hours pe n=148  median 2  IQR 2 to 3
+  G8c(ii). If more: About how much more pe n=253  median 2,500  IQR 1,000 to 4,000
+
+Business adjustments traders would make
+---------------------------------------
+  Carry more stock                                    202    59.8%
+  Start a second line of goods                        172    50.9%
+  Open earlier or close later                         162    47.9%
+  Move to a better stall                               57    16.9%
+  Trade on days I currently miss                       45    13.3%
+  Take on a helper                                     43    12.7%
+  None of these                                        15     4.4%
+  Other                                                 9     2.7%
+
+  These are expectations, not outcomes, and traders asked about a service they
+  want have reason to overstate the benefit. They are reported because the
+  direction and the lost-days evidence in 03_descriptives.R agree, which is
+  more than either shows alone.

@@ -1,0 +1,601 @@
+DESCRIPTIVE ANALYSIS
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 21 December 2026, 19:07
+
+Respondents 338   Children listed 351
+
+==============================================================================
+1.  WHO WAS INTERVIEWED
+==============================================================================
+
+Sex of respondent
+-----------------
+  Female                      289    85.5%
+  Male                         48    14.2%
+  Other / prefers not to say    1     0.3%
+
+Age, household and trading experience
+-------------------------------------
+  Age, years                               n=338  median 32  mean 32.1  IQR 27 to 36
+  Years selling in this market             n=338  median 4  mean 5.6  IQR 2 to 7
+  Household size                           n=338  median 4  mean 4.4  IQR 3 to 5
+  Children under 18 in the household       n=338  median 2  mean 2.2  IQR 1 to 3
+  Children aged 0 to 3                     n=338  median 1  mean 1  IQR 1 to 1
+
+Highest level of education completed
+------------------------------------
+  Completed secondary  142    42.0%
+  Completed primary     49    14.5%
+  Diploma               44    13.0%
+  Some secondary        37    10.9%
+  Certificate           23     6.8%
+  Undergraduate         23     6.8%
+  Some primary          17     5.0%
+  Higher diploma         3     0.9%
+
+Marital status
+--------------
+  Married    249    73.7%
+  Single      80    23.7%
+  Separated    6     1.8%
+  Divorced     2     0.6%
+  Widowed      1     0.3%
+
+Main income earner in the household
+-----------------------------------
+  Shared equally  142    42.0%
+  Yes             137    40.5%
+  No               59    17.5%
+
+  Most respondents carry the household's income as well as its childcare.
+
+Market coverage
+---------------
+  64-Iconic (Champions Retail)      108    32.0%
+  Marura                             44    13.0%
+  Kahoya                             40    11.8%
+  West                               29     8.6%
+  Main Municipal                     26     7.7%
+  Kapseret                           19     5.6%
+  Kesses                             19     5.6%
+  Langas                             17     5.0%
+  Kimumu-Bahati                      15     4.4%
+  Cheptiret                           9     2.7%
+  Annex/Rehema                        7     2.1%
+  Kapsoya                             2     0.6%
+  Gikomba                             1     0.3%
+  Kipkaren                            1     0.3%
+
+  Urban                             244    72.2%
+  Peri-urban                         65    19.2%
+  Rural                              28     8.3%
+
+==============================================================================
+2.  TRADING AND EARNINGS   (Objective ii, affordability)
+==============================================================================
+
+Trading pattern
+---------------
+  Days traded in the last 7                n=338  median 6  mean 5.8  IQR 6 to 6
+  Days in a normal week                    n=338  median 6  mean 5.9  IQR 6 to 6
+
+Role in the market
+------------------
+  Owner                                    286    84.6%
+  Employee (working for another vendor)     39    11.5%
+  Family member assisting in the business   13     3.8%
+
+Trade varies by season
+----------------------
+  Yes  277    82.0%
+  No    61    18.0%
+
+Hours at the stall
+------------------
+  Arrival hour                             n=338  median 8  mean 8.1  IQR 7 to 10
+  Departure hour                           n=338  median 19  mean 18  IQR 18 to 20
+  Hours at the stall                       n=338  median 10  mean 9.8  IQR 8 to 12
+
+  These hours are what the opening-hours attribute has to cover. The choice
+  model values the 06:00 to 19:00 option over 07:00 to 17:00, and the stall
+  hours above show why.
+
+Earnings, KES
+-------------
+  Daily gross sales                        n=295  median 3,000  mean 4,226.9  IQR 1,200 to 5,000
+  Daily net earnings                       n=306  median 1,200  mean 2,088.8  IQR 500 to 2,500
+  Take-home on a good day                  n=335  median 1,500  mean 2,676.4  IQR 500 to 3,000
+  Take-home on a bad day                   n=335  median 450  mean 895.1  IQR 200 to 1,000
+
+How stable is income
+--------------------
+  Varies a lot     294    87.0%
+  Somewhat stable   40    11.8%
+  Very stable        4     1.2%
+
+  Gross sales are missing for 43 respondents who declined the question.
+  A fee of KES 30 is 2.5% of median daily net earnings; KES 150 is 12.5%.
+  That ratio is the affordability constraint the costing has to work within.
+
+==============================================================================
+3.  CHILDREN AND CURRENT CARE   (Objectives i, ii)
+==============================================================================
+  Age of children listed, years            n=312  median 1  mean 1.4  IQR 1 to 2
+
+Sex of children listed
+----------------------
+  Male    189    53.8%
+  Female  162    46.2%
+
+Who mainly cares for the child while the respondent trades
+----------------------------------------------------------
+  With me at the stall                                      188    53.6%
+  Left at home with adult family member                      49    14.0%
+  Left with neighbour / friend (unpaid)                      43    12.3%
+  Paid informal daycare in the estate / outside the market   28     8.0%
+  Paid house help at home                                    23     6.6%
+  Left at home with older sibling (under 18)                  8     2.3%
+  Registered daycare / ECD centre                             6     1.7%
+  Left at home alone                                          4     1.1%
+  Other                                                       2     0.6%
+
+  This is the central finding for the county. More than half of these children
+  spend the trading day at the stall, and fewer than one in fifty are in a
+  registered daycare or ECD centre. The demand the study set out to measure is
+  not latent: it is being met informally, at the stall.
+
+Where the child stays at the stall
+----------------------------------
+  Playing in market walkways  103    54.8%
+  On / under the stall         47    25.0%
+  Tied on my back              31    16.5%
+  Other                         7     3.7%
+
+Incidents while the child was at the stall
+------------------------------------------
+  (asked of 351 respondents; a respondent could give more than one answer)
+  None of these              162    46.2%
+  Illness needing treatment  153    43.6%
+  Wandered off                23     6.6%
+  Injury                      20     5.7%
+  Went missing                14     4.0%
+
+  Reported for the three months before interview.
+  Hours of care needed per week            n=351  median 56  mean 44.7  IQR 12 to 66
+  Over a 6-day trading week that is about 9.3 hours a day, which matches
+  the stall hours reported in section 2 and the opening hours traders ask for.
+
+Current spend on childcare
+--------------------------
+  Answers given: 57
+  Cluster at or below KES 300   n=31   median KES 100   (read as a daily amount)
+  Cluster above KES 300         n=26   median KES 5,000   (read as a monthly amount)
+
+  No single average is reported for C9, because averaging across the two
+  clusters would mix daily and monthly figures. The instrument should carry
+  the same per day / per week / per month follow-up that C17b has; that is a
+  one-line fix for the next round.
+
+Paying for childcare
+--------------------
+
+Has ever paid for childcare
+---------------------------
+  No   180    53.3%
+  Yes  158    46.7%
+
+Most ever paid, by the unit the respondent stated (C17a and C17b)
+-----------------------------------------------------------------
+  Per Day    n=119  median KES     100  IQR 70 to 100
+  Per Week   n=  6  median KES     100  IQR 62.5 to 100
+  Per Month  n= 33  median KES   5,000  IQR 4,000 to 6,000
+
+  This is the reliable reading of what traders have paid, because the unit was
+  asked rather than assumed. Three quarters answer in daily terms at a median
+  of KES 100 a day, which sits inside the KES 30 to 150 range the choice
+  experiment tested and supports that range as realistic.
+
+Why the paid arrangement ended (C17c, open-ended, coded)
+--------------------------------------------------------
+  (82 of the 158 respondents who had ever paid gave a reason)
+  Other / unclear               32    39.0%
+  Cost                          26    31.7%
+  Quality, trust or safety       9    11.0%
+  Distance or relocation         6     7.3%
+  Provider closed                4     4.9%
+  Child outgrew the need         3     3.7%
+  Family took over care          2     2.4%
+
+  Cost dominates, which is consistent with cost being the second-ranked
+  barrier in E2 and with the fee sensitivity the choice model measures.
+
+==============================================================================
+4.  UNMET NEED AND LOST TRADING TIME   (Objective ii, the business case)
+==============================================================================
+
+Childcare problems reported for the business
+--------------------------------------------
+  (asked of 338 respondents; a respondent could give more than one answer)
+  Unreliable caregiver   92    27.2%
+  No problem             79    23.4%
+  Poor quality of care   70    20.7%
+  Cost                   67    19.8%
+  Unsuitable hours       41    12.1%
+  Distance               36    10.7%
+  Safety                 27     8.0%
+  Other                  22     6.5%
+  Child not accepted      1     0.3%
+
+Main problem
+------------
+  Unreliable caregiver   75    29.0%
+  Cost                   55    21.2%
+  Poor quality of care   43    16.6%
+  Unsuitable hours       29    11.2%
+  Distance               24     9.3%
+  Safety                 18     6.9%
+  Other                  11     4.2%
+  No problem              3     1.2%
+  Child not accepted      1     0.4%
+
+Has needed childcare and had none available
+-------------------------------------------
+  Yes         219    64.8%
+  No          117    34.6%
+  Don't know    2     0.6%
+  Days in the last month with no care available n=219  median 3  mean 3.5  IQR 2 to 4
+
+Lost trading days because of childcare
+--------------------------------------
+  Yes  226    66.9%
+  No   112    33.1%
+  Trading days lost in the last month      n=226  median 3  mean 4.6  IQR 2 to 5
+  Income lost, KES                         n=217  median 4,000  mean 7,611.2  IQR 2,000 to 8,000
+
+What caused the disruption
+--------------------------
+  (asked of 226 respondents; a respondent could give more than one answer)
+  Missed a full trading day                                   148    65.5%
+  Arrived late                                                 73    32.3%
+  Left early                                                   54    23.9%
+  The child was sick                                           44    19.5%
+  Closed the stall for part of the day                         32    14.2%
+  Sent someone else to run the stall                           20     8.8%
+  Brought a child to the market when you had not planned to    19     8.4%
+  Other                                                        10     4.4%
+  The house help left and I had no one to leave the child wi    9     4.0%
+
+  Median income lost, among those losing any: KES 4,000 per month.
+
+  Set against the monthly cost of the fee levels tested, over 22 trading days:
+
+    Fee per day    Cost per month   Income lost      Net position
+    ------------------------------------------------------------------
+    KES 30         KES 660          KES 4,000        +3,340
+    KES 60         KES 1,320        KES 4,000        +2,680
+    KES 100        KES 2,200        KES 4,000        +1,800
+    KES 150        KES 3,300        KES 4,000        +700
+
+  At every fee the study tested, the median trader who currently loses
+  trading days to childcare is better off paying for the service than going
+  without it. That holds even at KES 150, the top of the range.
+
+  Two cautions. The comparison assumes the service removes the lost days
+  entirely, which it will not do for every trader, and it uses recalled
+  losses over one month, which tend to be overstated. It is still the
+  strongest affordability argument available to the county, and it rests on
+  a different question from the willingness-to-pay figures, so the two
+  corroborate rather than repeat each other.
+
+Unmet childcare need, by sex
+----------------------------
+                                                     Female        Male
+  Don't know                                       0   0.0%    2   4.2%
+  No                                              94  32.5%   22  45.8%
+  Yes                                            195  67.5%   24  50.0%
+  chi-square = 16.09, df = 2, p = 0.00032   (over a fifth of expected counts below 5; read with caution)
+
+Lost trading days, by sex
+-------------------------
+                                                     Female        Male
+  No                                              79  27.3%   32  66.7%
+  Yes                                            210  72.7%   16  33.3%
+  chi-square = 27.07, df = 1, p = <1e-04
+
+==============================================================================
+5.  WHAT TRADERS WANT   (Objective ii)
+==============================================================================
+
+5.1  Importance of service features (E1)
+----------------------------------------
+  Feature                               very imp.  would not      mean
+                                          or more use without     (1-4)
+  ----------------------------------------------------------------------
+  Locked / secure, controlled entry         98.5%      29.0%      3.28
+  Clean toilet and washing water            97.6%      29.0%      3.27
+  Somebody I can hold responsible if s      94.7%       8.9%      3.03
+  Food / porridge provided                  90.5%       6.2%      2.95
+  Opens before I arrive and closes aft      92.0%       2.7%      2.94
+  Takes children aged 0–3                 90.2%       4.4%      2.93
+  Very close to my stall (I can check       86.7%       2.4%      2.88
+  Cost                                      80.5%       1.8%      2.80
+  Takes children with disabilities          79.3%       1.8%      2.78
+  Caregivers are trained and hold a ce      79.0%       1.8%      2.72
+  I can pay daily rather than monthly       74.0%       1.5%      2.70
+  Few children per caregiver                74.3%       0.3%      2.63
+
+  Scale: 1 not important, 2 somewhat, 3 very, 4 would not use the service
+  without it. Ratings run high across the board, which is why the choice
+  experiment matters: it forces the trade-offs that a rating scale does not.
+
+5.2  Barriers to using a childcare space (E2)
+---------------------------------------------
+
+All barriers mentioned
+----------------------
+  (asked of 338 respondents; a respondent could give more than one answer)
+  Worry about disease or infection      162    47.9%
+  Cost                                  142    42.0%
+  Too far from stall                     77    22.8%
+  Hours don't match mine                 68    20.1%
+  Don't trust strangers with my child    42    12.4%
+  Child too young                        11     3.3%
+  Family / husband would object          10     3.0%
+  Other                                  10     3.0%
+  My child has needs they can't handle    6     1.8%
+  I don't need it                         4     1.2%
+
+Main barrier
+------------
+  Worry about disease or infection      118    35.3%
+  Cost                                  117    35.0%
+  Hours don't match mine                 31     9.3%
+  Too far from stall                     29     8.7%
+  Don't trust strangers with my child    20     6.0%
+  Other                                   7     2.1%
+  Child too young                         6     1.8%
+  Family / husband would object           4     1.2%
+  My child has needs they can't handle    2     0.6%
+
+5.3  Schedule required (E3)
+---------------------------
+
+Days care is needed
+-------------------
+  (asked of 338 respondents; a respondent could give more than one answer)
+  Friday     330    97.6%
+  Tuesday    323    95.6%
+  Monday     319    94.4%
+  Thursday   315    93.2%
+  Wednesday  308    91.1%
+  Saturday   250    74.0%
+  Sunday      62    18.3%
+  Preferred opening hour                   n=338  median 8  mean 7.6  IQR 7 to 8
+  Preferred closing hour                   n=338  median 19  mean 18  IQR 18 to 20
+  Longest acceptable walk from stall, minutes n=338  median 10  mean 12.1  IQR 10 to 10
+
+  The median trader wants care from 08:00 to 19:00 and will walk no more
+  than 10 minutes. Both are design requirements, not preferences.
+
+==============================================================================
+6.  GOVERNANCE AND ACCOUNTABILITY   (Objectives i, iv)
+==============================================================================
+
+6.1  Who should be responsible for each function (E4)
+-----------------------------------------------------
+  Function                           Most named                  %  Next                      %
+  ----------------------------------------------------------------------------------------------
+  Setting the standards the childcar County government       57.1%  Private operator      16.0%
+  Running the childcare space day to County government       52.7%  Private operator      19.8%
+  Employing and paying the caregiver County government       60.1%  Private operator      18.3%
+  Training the caregivers            County government       65.4%  Private operator      16.6%
+  Inspecting safety and hygiene      County government       67.5%  Private operator      14.5%
+  Receiving and resolving complaints County government       39.9%  Market traders' comm  36.4%
+  Paying for major repairs and maint County government       72.8%  Private operator      10.1%
+  Setting and collecting the fees    County government       60.1%  Private operator      18.0%
+  Deciding which children may enrol  County government       60.1%  Private operator      13.3%
+  Making sure the childcare space is County government       72.8%  Private operator      11.2%
+  Covering the cost if fees do not m County government       76.3%  Private operator       9.2%
+
+Where a complaint should go
+---------------------------
+  Caregiver                                                    85    25.1%
+  County                                                       82    24.3%
+  Private operator                                             44    13.0%
+  County government                                            22     6.5%
+  Market committee                                             18     5.3%
+  Parent committee                                             11     3.3%
+  Market commitee                                               9     2.7%
+  Market traders committee                                      4     1.2%
+  County goverment                                              3     0.9%
+  Market traders commitee                                       3     0.9%
+  Private                                                       3     0.9%
+  Market  committee                                             2     0.6%
+  Market Committee                                              2     0.6%
+  Private  operator                                             2     0.6%
+  1                                                             1     0.3%
+  Care                                                          1     0.3%
+  Care giver                                                    1     0.3%
+  Caregiver in the centre                                       1     0.3%
+  Caregiver in the child care                                   1     0.3%
+  Caregiver in the child centre                                 1     0.3%
+  Caregiver in the childcare                                    1     0.3%
+  Caregiver in the daycare                                      1     0.3%
+  Caregiver who is taking care of my child                      1     0.3%
+  Caregivers                                                    1     0.3%
+  Committee                                                     1     0.3%
+  County and market committee                                   1     0.3%
+  County and private                                            1     0.3%
+  County and private operator                                   1     0.3%
+  County committee                                              1     0.3%
+  County Government                                             1     0.3%
+  County government because they are the ones running it        1     0.3%
+  County govt                                                   1     0.3%
+  Csregiver                                                     1     0.3%
+  I will not use it                                             1     0.3%
+  Incharge of the childcare centre                              1     0.3%
+  Market trader committee                                       1     0.3%
+  Market traders                                                1     0.3%
+  Market traders comitee                                        1     0.3%
+  Markrt vommitee                                               1     0.3%
+  Mkt commitee                                                  1     0.3%
+  N/A                                                           1     0.3%
+  National  government                                          1     0.3%
+  Natonal govt representatives                                  1     0.3%
+  Parent commitee                                               1     0.3%
+  Person incharge of the day care                               1     0.3%
+  Person incharge of the daycare eg Private operator who is     1     0.3%
+  Private management                                            1     0.3%
+  Private operator management                                   1     0.3%
+  Ptivate operator                                              1     0.3%
+  Q
+Q                                                           1     0.3%
+  Report to police                                              1     0.3%
+  The care giver in the day care                                1     0.3%
+  The caregiver in the childcare centre                         1     0.3%
+  The County                                                    1     0.3%
+  The market committee                                          1     0.3%
+  The person in charge of the daycare                           1     0.3%
+  The person incharge of the day care                           1     0.3%
+  Those in charge of the childcare                              1     0.3%
+  To the management of private operator                         1     0.3%
+  To the person  responsible                                    1     0.3%
+  Traders commitee                                              1     0.3%
+  Would expect  to see  them  act                               1     0.3%
+
+Preferred way to raise a concern
+--------------------------------
+  In person                                 192    56.8%
+  Telephone                                  68    20.1%
+  Suggestion or complaint box                29     8.6%
+  Through a representative or organisation   29     8.6%
+  SMS / WhatsApp                             19     5.6%
+  Other                                       1     0.3%
+
+Would feel safe complaining
+---------------------------
+  Yes         305    90.2%
+  No           27     8.0%
+  Don't know    6     1.8%
+
+  The choice model puts a penalty of about KES 16 per day on a private
+  operator and KES 15 on a traders' committee against county management.
+  The governance answers above say the same thing in a different way.
+
+==============================================================================
+7.  SOCIAL NORMS   (Objective ii, uptake)
+==============================================================================
+  Statement                                          agree  disagree
+  --------------------------------------------------------------------
+  A child under 3 is best cared for by their own     92.0%      8.0%
+  A woman who leaves her young child at a daycar      4.1%     95.9%
+  Men in this market would support their wives u     95.7%      4.3%
+  Other traders would think well of a mother who     98.2%      1.8%
+  It is acceptable for a father to drop off and      85.3%     14.7%
+  Paying for childcare is a good use of househol     97.3%      2.7%
+  A woman should be able to decide on her own to     90.2%      9.8%
+
+  Scale: 1 strongly agree to 4 strongly disagree, don't know set aside.
+  These statements run in opposite directions by design, so the battery is
+  not a scale and is not summed. Reliability is examined in 05_reliability.R.
+
+==============================================================================
+8.  WELLBEING   (WHO-5)
+==============================================================================
+  WHO-5 score, 0 to 100                    n=314  median 80  mean 74.3  IQR 68 to 84
+  Score at or below 50, the screening threshold: 29 of 314 (9.2%)
+
+Referral offered where the score was low
+----------------------------------------
+  Yes                          259    82.2%
+  Not applicable                46    14.6%
+  No – respondent declined it   10     3.2%
+
+Wellbeing against childcare strain
+----------------------------------
+  Mean WHO-5 score by whether the trader reports each strain. Only yes/no
+  items are compared; the multi-answer problem list is not a grouping variable.
+
+  Needed care and had none available      yes 73.8 (n=200)   no 75.7 (n=112)   difference -1.9, p = 0.334
+  Lost trading days to childcare          yes 72.8 (n=208)   no 77.1 (n=106)   difference -4.3, p = 0.0155
+
+  Traders who lose trading days to childcare score about four points lower on
+  wellbeing. The gap is small on a 0 to 100 scale and this is cross-sectional,
+  so it shows an association and not that childcare strain causes low mood.
+
+==============================================================================
+9.  INCLUSION AND DISABILITY   (Objective iii)
+==============================================================================
+Reported as counts. The sub-samples are too small for percentages to mean
+anything, and presenting them as percentages would overstate the evidence.
+
+  Respondents meeting the Washington Group threshold          4 of 338
+  Respondents reporting a child aged 0 to 8 with a disability   5 of 338
+  Children flagged on the roster screen                        2 of 351
+
+Barriers to inclusive childcare (H14, asked of everyone)
+--------------------------------------------------------
+
+Barriers mentioned
+------------------
+  (asked of 338 respondents; a respondent could give more than one answer)
+  Refusal to make an accommodation  106    31.4%
+  Cost                              101    29.9%
+  None of these                      95    28.1%
+  Negative attitudes                 42    12.4%
+  Communication barriers             21     6.2%
+  Transport                          10     3.0%
+  Other                               9     2.7%
+  Documentation requirements          2     0.6%
+  Stigma                              1     0.3%
+
+Main barrier
+------------
+  Cost                               98    40.3%
+  Refusal to make an accommodation   96    39.5%
+  Negative attitudes                 23     9.5%
+  Communication barriers             13     5.3%
+  Other                               6     2.5%
+  Transport                           3     1.2%
+  Documentation requirements          2     0.8%
+  None of these                       2     0.8%
+
+Should inclusion be a requirement of any county centre
+------------------------------------------------------
+  Yes, all of them            246    72.8%
+  Only County-run ones         42    12.4%
+  Only where it is practical   39    11.5%
+  No                            9     2.7%
+  Don't know                    2     0.6%
+
+NCPWD registration status
+-------------------------
+  Neither              329    97.3%
+  Both                   3     0.9%
+  Yes, the respondent    3     0.9%
+  Yes, the child         2     0.6%
+  Don't know             1     0.3%
+
+  The choice experiment found no average willingness to pay for physical
+  accessibility or disability-trained staff. The question above shows strong
+  support for inclusion as a requirement. Those are not in conflict: traders
+  support inclusion as a standard the county should set, but will not fund it
+  from their own fee. That is an argument for mandating and financing it
+  centrally rather than pricing it into the service.
+
+==============================================================================
+10.  AWARENESS OF EXISTING PROVISION   (Objective i)
+==============================================================================
+
+Knows of a daycare in or near the market
+----------------------------------------
+  No   336    99.4%
+  Yes    2     0.6%
+
+Has heard of the county's plan
+------------------------------
+  No   291    86.1%
+  Yes   47    13.9%
+
+  2 respondents know of a daycare at their market. Awareness of the
+  county's plan is the baseline against which any launch communication works.
