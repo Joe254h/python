@@ -1,0 +1,4 @@
+# Identifiable survey data must never be committed
+fullstudy/data/raw/
+fullstudy/data/*_identifiable*
+*.identifiable.csv

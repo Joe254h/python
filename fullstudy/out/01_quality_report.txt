@@ -1,0 +1,340 @@
+DATA QUALITY ASSURANCE REPORT
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 19 December 2026, 17:25
+
+==============================================================================
+1.  SOURCE AND STRUCTURE
+==============================================================================
+KoboToolbox form      aDPJwsYjaan6V7Q2m9mUwS
+Submissions retrieved 338
+Fields populated      246
+Analysis frame        338 rows x 246 columns
+
+==============================================================================
+2.  MISSING-VALUE CODES
+==============================================================================
+
+2.1  Numeric refusal codes
+--------------------------
+  b24_gross_sales          -99    set to missing in  43 case(s)
+  b25_net_earnings         -99    set to missing in  32 case(s)
+  b26a_take_home_best      99     set to missing in   3 case(s)
+  b26a_take_home_worst     99     set to missing in   3 case(s)
+  b27c_income_lost         -99    set to missing in   9 case(s)
+
+  On take-home pay, 99 is a refusal rather than KES 99: the three cases
+  concerned decline gross sales and net earnings as well, and 99 falls far
+  below the first quartile of KES 500 among genuine responses.
+
+2.2  Don't-know and refusal options on scale items
+--------------------------------------------------
+  who5_cheerful              code 9 (declined / don't know) -> missing, 1 case(s)
+  who5_calm                  code 9 (declined / don't know) -> missing, 1 case(s)
+  e6c_men_support_wives      code 5 (declined / don't know) -> missing, 16 case(s)
+  e6d_traders_think_well     code 5 (declined / don't know) -> missing, 4 case(s)
+  e6e_father_drop_collect    code 5 (declined / don't know) -> missing, 4 case(s)
+  26 values recoded. WHO-5 code 9 is 'Declined to answer' and
+  E6 code 5 is "Don't know", both confirmed in the deployed choice lists.
+
+==============================================================================
+3.  INSTRUMENT VERSIONS
+==============================================================================
+
+3.1  Deployed versions
+----------------------
+  vE4ddUZv7BrWddcEJLn4du   n = 296    2026-10-06 to 2026-12-01
+  vBzCkicHR2hjw9uagrYXAB   n =  23    2026-09-09 to 2026-09-14
+  vC5ZRY9HFiPFptP432ZPLN   n =  14    2026-10-05 to 2026-10-06
+  vnfcJS5b4vwKi9ayn6LdZi   n =   4    2026-10-05 to 2026-10-05
+  vmRj3MNoEvjjmU99a5qzc7   n =   1    2026-10-05 to 2026-10-05
+
+3.2  Analytical split
+---------------------
+  Pilot instrument    n =  23   9 to 14 September 2026
+  Revised instrument  n = 315   5 October to 1 December 2026
+
+  The pilot cases ran the 12-card, two-block design without order
+  randomisation, and the two designs are not poolable for the choice model.
+  They are excluded from the discrete choice experiment, from WHO-5 and from
+  the display-order tests, and retained for items identical in both versions.
+
+3.3  Section E variables renamed between versions
+-------------------------------------------------
+  e1c_hours_match              -> e1c_operating_hours         23 values carried over
+  e1e_low_child_ratio          -> e1e_caregiver_ratio         23 values carried over
+  e1g_clean_water_sanitation   -> e1g_clean_toilet_water      23 values carried over
+  e1h_security_entry           -> e1h_locked_secure           23 values carried over
+  e1j_accepts_under_3          -> e1j_takes_babies_0_3        23 values carried over
+  e1k_accepts_disabilities     -> e1k_disability_inclusion    23 values carried over
+  Item wording is identical across the pair in each case, so the responses pool.
+
+==============================================================================
+4.  MARKET IDENTIFICATION
+==============================================================================
+
+4.1  Free-text consolidation
+----------------------------
+  Distinct spellings recorded   83
+  Resolved to markets           14
+
+  The 64-Iconic site was recorded as 'Near 64 Iconic Market', '64 Iconic',
+  'Champions Retail Market' and '64 ICONIC Market ( champions retail market)'
+  among others. One record confirms the two names are the same site, so they
+  are treated as one.
+
+4.2  Respondents by market
+--------------------------
+  64-Iconic (Champions Retail)   108  (32.0%)
+  Marura                          44  (13.0%)
+  Kahoya                          40  (11.8%)
+  West                            29  ( 8.6%)
+  Main Municipal                  26  ( 7.7%)
+  Kapseret                        19  ( 5.6%)
+  Kesses                          19  ( 5.6%)
+  Langas                          17  ( 5.0%)
+  Kimumu-Bahati                   15  ( 4.4%)
+  Cheptiret                        9  ( 2.7%)
+  Annex/Rehema                     7  ( 2.1%)
+  Kapsoya                          2  ( 0.6%)
+  Gikomba                          1  ( 0.3%)
+  Kipkaren                         1  ( 0.3%)
+
+  Unresolved, left missing rather than inferred: '6'
+
+4.3  Coverage beyond the sampling frame
+---------------------------------------
+  The proposal names eight markets plus the 64-Iconic site. Fieldwork also reached:
+  Kapsoya                          2
+  Langas                          17
+  Annex/Rehema                     7
+  Kipkaren                         1
+  Gikomba                          1
+
+  These are reported as collected and not folded into the planned markets.
+  They widen coverage, and the census denominator should be confirmed with
+  the county before prevalence figures are quoted for them.
+
+4.4  Market type
+----------------
+  Urban          244
+  Peri-urban      65
+  Rural           28
+
+==============================================================================
+5.  DE-IDENTIFICATION
+==============================================================================
+Removed from the analysis file:
+  k_respondent_name
+  j2_contact_phone
+  stall_gps_auto
+  device_id
+  audit
+  instanceID
+  rootUuid
+  formVersions
+  uuid
+  _submitted_by
+  h4a_refusal_details
+  j3_enumerator_observations
+
+Free-text observation fields are removed because they name individuals.
+They remain in the restricted raw file for the study team.
+
+5.1  Enumerator identifier resolution
+-------------------------------------
+  Distinct strings recorded: 31
+  Resolved to enumerators:   8
+
+  ednahckirui        165 interviews   20 spelling(s) recorded
+  22822593           127 interviews    5 spelling(s) recorded
+  victor              41 interviews    1 spelling(s) recorded
+  29844814             1 interviews    1 spelling(s) recorded
+  348078764            1 interviews    1 spelling(s) recorded
+  36229740             1 interviews    1 spelling(s) recorded
+  38903927             1 interviews    1 spelling(s) recorded
+  joel                 1 interviews    1 spelling(s) recorded
+
+  Matching rule: alphabetic identifiers grouped on the modal spelling where
+  the edit distance is 2 or less or the first five characters agree; numeric
+  staff numbers grouped where they differ by at most one digit, which treats
+  22822593 and 22922593 as one person. Identifiers differing more than that
+  are kept apart.
+
+Pseudonymised as ENU01 to ENU08, retained for fieldwork quality checks.
+
+==============================================================================
+6.  RANGE AND INTERNAL CONSISTENCY
+==============================================================================
+
+6.1  Demographic and household
+------------------------------
+  Age outside 15 to 80 years                               pass
+  Age missing                                              pass
+  Adults plus children exceed household size               pass
+  Household size below 1                                   pass
+  Years selling exceeds age minus 10                       1 case(s)
+        rid 183
+
+6.2  Trading and earnings
+-------------------------
+  Days traded last week above 7                            pass
+  Days in a normal week above 7                            pass
+  Net earnings exceed gross sales                          pass
+  Net earnings reported as zero                            12 case(s)
+        rid 7, 243, 245, 270, 272, 274, 277, 281, 284, 294, 310, 311
+  Worst-day take-home exceeds best day                     pass
+  Gross sales missing after recoding                       43 case(s)
+
+6.3  Eligibility and childcare
+------------------------------
+  No child aged 0 to 3 (eligibility criterion)             pass
+  Commute over 180 minutes                                 pass
+  Acceptable walk to childcare over 60 minutes             pass
+  Stated maximum willingness to pay over KES 500           1 case(s)
+        rid 187
+
+==============================================================================
+7.  FIELDWORK QUALITY
+==============================================================================
+
+7.1  Interview duration
+-----------------------
+  Median 58 min, interquartile range 36 to 573, maximum 40121 min (27.9 days)
+  Interview under 15 minutes                               5 case(s)
+        rid 216, 251, 276, 290, 306
+  Elapsed time over 8 hours                                87 case(s)
+
+  The long tail is the form being left open between interviews rather than
+  interviews genuinely lasting days, so elapsed time does not measure effort.
+  A duration-based exclusion would be arbitrary here; completeness and
+  straight-lining are used to judge response quality instead.
+  Among the 251 plausible records: median 45 min, range 12 to 413.
+
+7.2  Duplicate detection
+------------------------
+  Identical on market, age, sex, household, trade, hours and sales 4 case(s)
+        rid 280, 283, 312, 320
+
+  A coarser key on market, age, sex, household size and years matched 26
+  records. Those are distinct traders who happen to share demographics, not
+  duplicates: adding goods sold, arrival time and sales separates them.
+
+7.3  Enumerator workload
+------------------------
+  8 enumerators, median 1 interviews, range 1 to 165
+  Highest workloads: ENU01 (165), ENU02 (127), ENU03 (41), ENU04 (1), ENU05 (1)
+
+==============================================================================
+8.  DERIVED MEASURES
+==============================================================================
+
+8.1  WHO-5 Wellbeing Index
+--------------------------
+  Items administered to 315 respondents; all five answered by 314; scored 314.
+  Form-computed score present for 300; disagreements with recomputation: 0.
+  The form did not compute a score for 15 respondents who answered every item.
+  The recomputed score is used throughout, which recovers those cases.
+  Mean 74.3 (SD 17.2) on the 0 to 100 scale.
+  Score at or below 50, the screening threshold for low mood: 29 of 314 (9.2%).
+
+8.2  Disability, Washington Group short set
+-------------------------------------------
+  Threshold: a lot of difficulty or cannot do at all in any domain.
+  Seeing            0
+  Hearing           0
+  Walking           0
+  Remembering       3
+  Self-care         2
+  Communicating     2
+  Any domain       4 of 338 respondents (1.2%)
+  Respondents reporting a child aged 0 to 8 with a disability: 5
+
+  These counts are too small to support inference and are reported as counts,
+  never as percentages of a handful of cases.
+
+8.3  Analytical variables
+-------------------------
+  sex, age_group, earn_tertile, income_unstable, unmet_need, ever_paid_care
+  Sex: 289 female, 48 male
+
+==============================================================================
+9.  DISCRETE CHOICE EXPERIMENT, RESPONSE QUALITY
+==============================================================================
+
+9.1  Block allocation
+---------------------
+  Block 1   n = 117
+  Block 2   n = 101
+  Block 3   n =  97
+  Equal allocation: chi-square = 2.13, df = 2, p = 0.344
+  Consistent with equal allocation across the three blocks.
+
+9.2  Display-order randomisation
+--------------------------------
+  Order 1   n = 152   design order, A read first
+  Order 2   n = 163   swapped, B read first
+  Equal randomisation: chi-square = 0.38, df = 1, p = 0.535
+
+  The pilot showed the cheaper alternative in first position on 9 of 12 cards,
+  which left price and position largely collinear and reversed the sign of the
+  cost coefficient once position was controlled. The revised form randomises
+  which alternative is read first while holding the A and B labels fixed, so
+  position is now estimable separately from price.
+
+9.3  Response patterns
+----------------------
+  Straight-lining flagged and answers reconsidered    10
+  Straight-lining flagged and answers unchanged        6
+  Not flagged                                       299
+
+  Considered every attribute (code 8)                192
+  Reported ignoring at least one attribute           146
+    Cost                          20
+    Location                      87
+    Opening hours                 11
+    Caregiver ratio / training   104
+    Food                           7
+    Who runs it                   61
+    Inclusiveness                  9
+
+  Chose the opt-out at least once                      4
+
+==============================================================================
+10.  CHILD ROSTER
+==============================================================================
+Children listed        351
+Respondents with a roster 338
+Children per respondent  mean 1.04, range 1 to 3
+Stated roster count disagrees with rows present: 2 case(s)
+  rid 122, 147 — resolved in favour of rows actually recorded.
+Child name removed from the roster file.
+
+==============================================================================
+11.  COMPLETENESS BY SECTION
+==============================================================================
+  A Identification             4 variables    76.7% populated
+  B Work profile              51 variables    80.1% populated
+  C Children and care         12 variables    84.8% populated
+  D Awareness                  5 variables    40.3% populated
+  E Features and barriers     39 variables    94.8% populated
+  F Choice experiment         26 variables    49.3% populated
+  G Willingness to pay        31 variables    72.4% populated
+  H Inclusion                 24 variables    28.5% populated
+  I Complaints                 6 variables    51.4% populated
+  J Wellbeing                 12 variables    92.3% populated
+  K Close                      7 variables    80.0% populated
+
+Sections D, F, H and I read low because they are gated. Section D opens only
+where a daycare is known in the market, F holds three blocks of which each
+respondent sees one, H opens on a reported disability, and I on feeling unsafe
+about complaining. Within their filters these sections are near-complete.
+
+==============================================================================
+12.  OUTPUT
+==============================================================================
+data/respondents_clean.csv   338 x 262
+data/children_clean.csv      351 x 28
+data/codebook.csv            262 variables
+
+All three files are de-identified: no names, telephone numbers, GPS
+coordinates, device identifiers or free-text observations.

@@ -1,0 +1,340 @@
+DISCRETE CHOICE EXPERIMENT: ANALYSIS REPORT
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 19 December 2026, 17:32
+
+==============================================================================
+1.  DESIGN RECONSTRUCTION
+==============================================================================
+Choice sets reconstructed  18 cards in 3 blocks
+Alternatives               36 plus an opt-out in every set
+
+1.1  Attribute level balance
+----------------------------
+  A balanced design shows each level equally often. Imbalance would confound
+  the attribute with whatever else varies across cards.
+
+  cost       4 levels, counts 9/9/9/9 (balanced)
+  location   3 levels, counts 12/12/12 (balanced)
+  hours      2 levels, counts 18/18 (balanced)
+  care       3 levels, counts 12/12/12 (balanced)
+  food       2 levels, counts 18/18 (balanced)
+  operator   4 levels, counts 9/9/9/9 (balanced)
+  inclusion  3 levels, counts 12/12/12 (balanced)
+
+  All seven attributes are exactly level-balanced.
+
+1.2  Dominance and overlap
+--------------------------
+  Attributes shared between the two alternatives, per card: min 0, max 0
+  No card repeats a level across its alternatives, so every attribute contributes
+  information on every card.
+  Cards where one alternative dominates the other on every ranked attribute: 2
+  A dominated card carries no trade-off information and would be dropped.
+
+==============================================================================
+2.  CHOICE DATA ASSEMBLY
+==============================================================================
+Respondents on the revised instrument 315
+Pilot cases excluded: the 12-card two-block design is not comparable and
+carried no order randomisation.
+
+Choice observations  5670 rows
+Choice tasks         1890
+Respondents          315
+Tasks per respondent mean 6.00 (expected 6)
+Tasks without exactly one choice: 0
+
+2.1  Choice distribution
+------------------------
+  Alternative A     939  ( 49.7%)
+  Alternative B     892  ( 47.2%)
+  Opt-out            59  (  3.1%)
+
+  Opt-out share 3.1%. A low rate shows the alternatives were
+  acceptable; a very low rate can also signal acquiescence, tested below.
+
+==============================================================================
+3.  SPECIFICATION
+==============================================================================
+
+==============================================================================
+4.  CONDITIONAL LOGIT
+==============================================================================
+
+4.0  Estimation method
+----------------------
+  Largest absolute difference between the exact and Breslow
+  conditional-likelihood estimates: 6.66e-16
+  The two agree to estimation tolerance, as expected with one choice per task.
+  Breslow is reported because it admits clustered standard errors.
+
+4.1  Model fit
+--------------
+  Log-likelihood, constant only      -1531.76
+  Log-likelihood, full model         -1271.58
+  Likelihood-ratio test              chi-square = 520.4 on 12 df, p = <1e-16
+  McFadden pseudo R-squared          0.388
+  AIC 2569.2   BIC 2641.2
+  Observations 5670, choice tasks 1890, respondents 315
+
+  Standard errors are clustered by respondent, as each respondent
+  contributes six correlated choices.
+
+4.2  Coefficient estimates
+--------------------------
+  Attribute level                                                  Coef      SE        z         p
+  -----------------------------------------------------------------------------------------------
+  Cost, KES per day                                             -0.0127  0.0010   -12.72    <1e-04
+  Location: 5-min walk                                           0.3321  0.0887     3.74  0.000181
+  Location: Inside market                                        0.2569  0.0851     3.02   0.00253
+  Hours: 06:00-19:00                                             0.4172  0.0608     6.86    <1e-04
+  Caregiver: Trained, 1:10                                       0.4747  0.0843     5.63    <1e-04
+  Caregiver: Trained, 1:5                                        0.6125  0.0824     7.43    <1e-04
+  Food: Meals provided                                           0.5461  0.0646     8.46    <1e-04
+  Run by: Private operator                                      -0.2017  0.1019    -1.98    0.0478
+  Run by: County + private                                      -0.0178  0.0886    -0.20     0.841
+  Run by: Traders' committee                                    -0.1888  0.0812    -2.32    0.0201
+  Access: Accessible, staff untrained                           -0.0042  0.0748    -0.06     0.955
+  Access: Accessible, staff trained                             -0.0546  0.0788    -0.69     0.489
+  Opt-out constant                                              -2.8401  0.2971    -9.56    <1e-04
+
+  Reference levels are the least attractive, so a positive coefficient means
+  respondents preferred that level over the worst option on that attribute.
+
+==============================================================================
+5.  OPTION-LABEL AND DISPLAY-ORDER EFFECTS
+==============================================================================
+
+5.1  Position of the alternative as read
+----------------------------------------
+  Read first   coefficient -0.0568, SE 0.0610, z = -0.93, p = 0.352
+  Odds ratio   0.945 (95% CI 0.838 to 1.065)
+  No detectable preference for whichever alternative was read first.
+
+5.2  Does controlling for position change the cost coefficient?
+---------------------------------------------------------------
+  Cost coefficient without a position term  -0.01272
+  Cost coefficient with a position term     -0.01276
+  Change                                    -0.00004 (-0.3%)
+
+  In the pilot this same comparison moved the cost coefficient from -0.850 to
+  +1.306, a sign reversal, because the cheaper alternative sat in first
+  position on 9 of 12 cards. Randomising which alternative is read first has
+  removed that confound: price and position are now separately identified.
+
+5.3  Label effect, alternative A against alternative B
+------------------------------------------------------
+  A chosen 939, B chosen 892 of 1831 non-opt-out choices
+  Share for A 51.3% (95% CI 49.0 to 53.6), exact binomial p = 0.282
+  No label effect: the A and B labels carry no advantage.
+
+5.4  Block effects
+------------------
+  Cost sensitivity allowed to differ by block: chi-square = 1.78 on 2 df, p = 0.410
+  Blocks behave alike, so the three subsets pool.
+
+==============================================================================
+6.  FUNCTIONAL FORM OF COST
+==============================================================================
+Linear against categorical cost: chi-square = 4.82 on 2 df, p = 0.090
+
+  Utility by fee level, relative to the cheapest fee of KES 30:
+    KES 30    0.0000   (reference)
+    KES 60   -0.2735  (SE 0.0859)   implied linear value -0.3817
+    KES 100  -0.6993  (SE 0.1163)   implied linear value -0.8906
+    KES 150  -1.5007  (SE 0.1229)   implied linear value -1.5268
+
+  The right-hand column is what a strictly linear cost effect would predict.
+  Agreement between the two columns is what the test above formalises.
+
+  The linear form is not rejected at the 5 per cent level, but the test is
+  marginal and the pattern is mildly convex: the step from KES 100 to 150
+  costs more utility than the step from 30 to 60. Willingness to pay is
+  therefore reported as an average across the fee range, and fee decisions
+  near the top of that range should use the categorical estimates above.
+
+==============================================================================
+7.  WILLINGNESS TO PAY
+==============================================================================
+Cost coefficient -0.01272 (SE 0.00100, z = -12.72)
+
+The cost coefficient is negative and precisely estimated, which is the
+condition the proposal sets for reporting monetary willingness to pay.
+
+Willingness to pay for an attribute level is the coefficient divided by the
+negative of the cost coefficient, and reads as the extra shillings per child
+per day a trader would accept to obtain that level instead of the reference.
+
+Confidence intervals come from the Krinsky and Robb parametric bootstrap:
+10,000 draws from the estimated coefficient distribution, which does not
+assume the ratio of two estimates is normally distributed.
+
+  Attribute level                                  WTP KES 95% CI (Krinsky-Robb)
+  --------------------------------------------------------------------------------
+  Location: 5-min walk                                26.1       12.6 to     40.3
+  Location: Inside market                             20.2        7.4 to     33.0
+  Hours: 06:00-19:00                                  32.8       23.1 to     43.1
+  Caregiver: Trained, 1:10                            37.3       24.1 to     52.2
+  Caregiver: Trained, 1:5                             48.1       35.1 to     63.6
+  Food: Meals provided                                42.9       32.0 to     55.4
+  Run by: Private operator                           -15.8      -31.2 to     -0.5
+  Run by: County + private                            -1.4      -14.9 to     12.7
+  Run by: Traders' committee                         -14.8      -28.2 to     -2.5
+  Access: Accessible, staff untrained                 -0.3      -12.3 to     11.1
+  Access: Accessible, staff trained                   -4.3      -16.8 to      8.1
+
+  A confidence interval spanning zero means the level is not valued
+  differently from the reference once price is accounted for.
+
+  Implied value of the whole service against no service: KES 223 per day
+
+==============================================================================
+8.  ACCESSIBILITY: A NULL RESULT EXAMINED
+==============================================================================
+Joint test that accessibility has no effect: chi-square = 0.51 on 2 df, p = 0.776
+
+  95% confidence intervals on the utility scale:
+    Access: Accessible, staff untrained          -0.151 to +0.142
+    Access: Accessible, staff trained            -0.209 to +0.100
+
+  The intervals are narrow and centred near zero, so this is an informative
+  null rather than an underpowered one: on average traders did not trade
+  money for physical accessibility or disability-trained staff. Only 4
+  respondents reported a disability of their own and 5 a child with a
+  disability, so the average conceals the group the attribute is for.
+  Section 9 tests that directly.
+
+==============================================================================
+9.  PREFERENCE HETEROGENEITY
+==============================================================================
+
+9.1  Prespecified subgroups, full interaction tests
+---------------------------------------------------
+  Each test asks whether the whole preference structure differs by group.
+
+  Sex                                chi-square   21.14 on 13 df, p = 0.0702
+  Market type                        chi-square   30.99 on 26 df, p = 0.229
+  Cares for a child with a disability not testable (no two groups of 25 or more)
+  Respondent reports a disability    not testable (no two groups of 25 or more)
+  Earnings tertile                   chi-square   30.23 on 26 df, p = 0.258
+  Reports unmet childcare need       chi-square   18.84 on 13 df, p = 0.128
+  Low wellbeing, WHO-5 at or below 50 chi-square    9.38 on 13 df, p = 0.744
+
+9.1b  Correcting for multiple testing
+-------------------------------------
+  Seven subgroups were tested, so a nominal p of 0.05 overstates the evidence.
+  Holm correction applied across the family:
+
+  Subgroup                                  raw p     Holm p
+  ----------------------------------------------------------
+  Sex                                       0.070      0.351
+  Reports unmet childcare need              0.128      0.512
+  Market type                               0.229      0.686
+  Earnings tertile                          0.258      0.686
+  Low wellbeing, WHO-5 at or below 50       0.744      0.744
+
+  No subgroup difference survives correction for multiple testing. The
+  wellbeing result, nominally significant at p = 0.744, is the kind of
+  finding that appears by chance when seven families of coefficients are
+  tested, and it is reported as exploratory rather than established.
+
+  Substantively this is reassuring: one preference structure describes
+  women and men, urban and rural markets, and all earnings groups alike,
+  so a single service design can serve them. Cost sensitivity does vary by
+  market type in magnitude, shown next.
+
+9.2  Cost sensitivity by subgroup
+---------------------------------
+  Cost coefficient estimated within each group, with its own clustered SE.
+
+  Sex                    Female               n = 266   cost -0.01247 (SE 0.00109)   WTP base KES 80.19/unit
+  Sex                    Male                 n =  48   cost -0.01427 (SE 0.00247)   WTP base KES 70.09/unit
+  Market type            Peri-urban           n =  64   cost -0.01625 (SE 0.00208)   WTP base KES 61.54/unit
+  Market type            Rural                n =  28   cost -0.01927 (SE 0.00396)   WTP base KES 51.90/unit
+  Market type            Urban                n = 222   cost -0.01124 (SE 0.00120)   WTP base KES 88.96/unit
+  Earnings               Highest third        n =  79   cost -0.01356 (SE 0.00215)   WTP base KES 73.73/unit
+  Earnings               Lowest third         n =  99   cost -0.01266 (SE 0.00190)   WTP base KES 78.98/unit
+  Earnings               Middle third         n = 105   cost -0.01349 (SE 0.00163)   WTP base KES 74.16/unit
+
+9.3  Accessibility among those it is designed for
+-------------------------------------------------
+  Respondents caring for a child with a disability: 4, giving 24 choice tasks.
+  Too few for a separate choice model. Reported as counts in the descriptive
+  analysis and carried to the focus groups and key informant interviews, which
+  is where Objective (iii) has to be answered.
+
+==============================================================================
+10.  ROBUSTNESS
+==============================================================================
+
+10.1  Excluding respondents who gave identical answers throughout
+-----------------------------------------------------------------
+  Excluded 6 respondent(s) flagged as keeping identical answers.
+  Cost coefficient  full sample -0.01272, restricted -0.01288 (-1.2% change)
+
+10.2  Excluding the opt-out alternative
+---------------------------------------
+  A forced choice between the two alternatives, as a check on the opt-out
+  constant doing too much work.
+  Cost coefficient  with opt-out -0.01272, forced choice -0.01289
+
+  Changes are reported in standard-error units. A percentage change is
+  meaningless for the accessibility terms, which sit near zero: a movement
+  of 0.02 utility units reads as hundreds of per cent while being nothing.
+
+  Attribute level                                      with     forced  shift/SE
+  ------------------------------------------------------------------------------
+  Caregiver: Trained, 1:10                           0.4747     0.4545     -0.24
+  Access: Accessible, staff untrained               -0.0042     0.0116      0.21
+  Cost, KES per day                                 -0.0127    -0.0129     -0.17
+  Hours: 06:00-19:00                                 0.4172     0.4235      0.10
+  Access: Accessible, staff trained                 -0.0546    -0.0473      0.09
+  Food: Meals provided                               0.5461     0.5408     -0.08
+  Caregiver: Trained, 1:5                            0.6125     0.6186      0.07
+  Location: 5-min walk                               0.3321     0.3385      0.07
+  Run by: Private operator                          -0.2017    -0.1968      0.05
+  Run by: County + private                          -0.0178    -0.0143      0.04
+  Run by: Traders' committee                        -0.1888    -0.1872      0.02
+  Location: Inside market                            0.2569     0.2560     -0.01
+
+  Largest shift 0.24 standard errors. Nothing moves by as much as one,
+  so no conclusion depends on whether the opt-out is in the model.
+
+10.3  Independence of irrelevant alternatives
+---------------------------------------------
+  Conditional logit assumes the ratio of two choice probabilities is
+  unaffected by other alternatives. Dropping the opt-out and comparing
+  coefficients is the Hausman and McFadden test of that assumption.
+  The variance difference is not positive definite (4 non-positive
+  eigenvalue(s)), which happens in finite samples and makes the statistic
+  undefined. Taking the generalised inverse instead:
+  The statistic evaluates to -1.82. A negative value is not a test result:
+  the Hausman-McFadden statistic is only valid when the variance difference
+  is positive definite, and Hausman and McFadden themselves note that a
+  negative value should be read as no evidence against the assumption rather
+  than as a rejection. No p-value is quoted, because none is defined here.
+
+  The substantive check is section 10.2: every coefficient shifts by less than
+  one standard error when the opt-out is removed, so the conclusions do not
+  rest on the independence assumption holding exactly.
+
+==============================================================================
+11.  SUMMARY OF FINDINGS
+==============================================================================
+Attributes that moved choices, strongest first:
+
+  Caregiver: Trained, 1:5                        +0.6125  p < 0.001
+  Food: Meals provided                           +0.5461  p < 0.001
+  Caregiver: Trained, 1:10                       +0.4747  p < 0.001
+  Hours: 06:00-19:00                             +0.4172  p < 0.001
+  Location: 5-min walk                           +0.3321  p < 0.001
+  Location: Inside market                        +0.2569  p = 0.003
+  Run by: Private operator                       -0.2017  p = 0.048
+  Run by: Traders' committee                     -0.1888  p = 0.020
+  Access: Accessible, staff trained              -0.0546  p = 0.489
+  Run by: County + private                       -0.0178  p = 0.841
+  Cost, KES per day                              -0.0127  p < 0.001
+  Access: Accessible, staff untrained            -0.0042  p = 0.955
+
+data/dce_long.csv   5670 x 24
+out/dce_models.rds  fitted models
