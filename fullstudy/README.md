@@ -17,7 +17,15 @@ source("R/04_wtp_ladder.R")   # payment card, demand and revenue schedule
 source("R/05_reliability.R")  # Cronbach's alpha, construct validity
 source("R/06_report.R")       # findings report as a Word document
 source("R/07_inclusion_note.R") # note to the county on Objective (iii)
+source("R/08_section_h_addendum.R") # addendum protocol and instrument
+source("R/09_addendum_analysis.R")  # analysis of the addendum, once fielded
 ```
+
+`09_addendum_analysis.R` exits with a message if no addendum export is present,
+which is the expected state until fieldwork happens.
+
+`tools/build_addendum_xlsform.py` writes the deployable Kobo form. Run it from
+`fullstudy/` with `python3 tools/build_addendum_xlsform.py`.
 
 `R/00_labels.R` is sourced by the others and reads the deployed form's own
 choice lists, so output carries the labels traders were read rather than codes.
@@ -84,6 +92,26 @@ reporting a child with a disability, and 161 of the 351 children listed were
 never screened, because question C12 opens only at age 2 while the study covers
 ages 0 to 3.
 
+## The addendum
+
+`08_section_h_addendum.R` writes the protocol and instrument for the purposive
+sample of 15 to 20 trader caregivers that the note recommends as option 2. It
+takes question wording verbatim from the deployed form, including its
+punctuation, so answers pool with the main survey where the items are identical.
+Section F of the addendum is new and covers children under 2.
+
+`tools/build_addendum_xlsform.py` writes the same instrument as an XLSForm ready
+to upload to KoboToolbox: 79 survey rows, 113 choice rows, 21 choice lists, with
+the child block as a repeat and Section F gated on age under 2. Enumerator and
+market are dropdowns rather than free text, which is what produced 31 spellings
+for 8 enumerators and 83 for 9 markets in the main survey. Deploy it as a
+separate asset, not a sixth version of the main form.
+
+`R/09_addendum_analysis.R` produces the counts the addendum's analysis plan
+specifies. It has been exercised on `tests/SYNTHETIC_addendum_fixture.json` and
+not on real data, because fieldwork has not taken place. That fixture is
+invented; see `tests/README.md` before using it.
+
 ## One trap worth knowing
 
 `tab1()` sorts by frequency, so the order it prints is not the order of the
@@ -105,3 +133,6 @@ deployed form.
 | `out/tables/*.csv` | Tables for the report and the options appraisal |
 | `out/Childcare_Study_Findings_Report.docx` | Findings report |
 | `out/Note_on_Objective_iii_Inclusion.docx` | Note to the county on the inclusion objective |
+| `out/Addendum_Section_H_Purposive_Sample.docx` | Addendum protocol and instrument |
+| `out/Addendum_Section_H_KoboForm.xlsx` | The addendum as a deployable XLSForm |
+| `out/09_addendum_report.txt` | Addendum analysis, once fieldwork has happened |
