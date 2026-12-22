@@ -231,17 +231,32 @@ for (t in names(sort(table(df$market_type), decreasing = TRUE)))
 # ===========================================================================
 rule("5.  DE-IDENTIFICATION")
 # ===========================================================================
+# Two groups are removed. Direct identifiers, and the KoboToolbox record keys
+# that link a row back to the original submission: anyone with access to the
+# server can use _id or _uuid to retrieve the name, telephone number and stall
+# GPS that were stripped here. A de-identified file that carries the key to its
+# own re-identification is not de-identified.
 direct <- c("k_respondent_name", "j2_contact_phone", "stall_gps_auto", "_geolocation",
             "device_id", "_attachments", "audit", "instanceID", "rootUuid",
             "formVersions", "uuid", "_submitted_by", "h4a_refusal_details",
-            "j3_enumerator_observations")
+            "j3_enumerator_observations",
+            "_id", "_uuid", "_xform_id_string", "_status", "_validation_status")
 present <- intersect(direct, names(df))
 say("Removed from the analysis file:")
 for (v in present) say("  ", v)
 for (v in present) df[[v]] <- NULL
 say("")
 say("Free-text observation fields are removed because they name individuals.")
-say("They remain in the restricted raw file for the study team.")
+say("The KoboToolbox record keys _id and _uuid are removed because they are the")
+say("link back to the original submission, which still holds the name, telephone")
+say("number and GPS. All of these remain in the restricted raw file, which is")
+say("excluded from version control, so the study team can still match a row to its")
+say("source where that is needed and authorised.")
+say("")
+say("Retained deliberately: __version__ and _submission_time, which the instrument")
+say("version analysis needs. A submission timestamp is not an identifier on its own,")
+say("but it should not be published alongside market and demographic detail without")
+say("a further look.")
 
 sub_("5.1  Enumerator identifier resolution")
 # A1 was collected as free text and is badly fragmented: the same enumerator

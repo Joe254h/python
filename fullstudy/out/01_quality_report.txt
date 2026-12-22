@@ -1,6 +1,6 @@
 DATA QUALITY ASSURANCE REPORT
 Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
-Generated: 22 December 2026, 13:14
+Generated: 22 December 2026, 13:17
 
 ==============================================================================
 1.  SOURCE AND STRUCTURE
@@ -136,9 +136,22 @@ Removed from the analysis file:
   _submitted_by
   h4a_refusal_details
   j3_enumerator_observations
+  _id
+  _uuid
+  _xform_id_string
+  _status
 
 Free-text observation fields are removed because they name individuals.
-They remain in the restricted raw file for the study team.
+The KoboToolbox record keys _id and _uuid are removed because they are the
+link back to the original submission, which still holds the name, telephone
+number and GPS. All of these remain in the restricted raw file, which is
+excluded from version control, so the study team can still match a row to its
+source where that is needed and authorised.
+
+Retained deliberately: __version__ and _submission_time, which the instrument
+version analysis needs. A submission timestamp is not an identifier on its own,
+but it should not be published alongside market and demographic detail without
+a further look.
 
 5.1  Enumerator identifier resolution
 -------------------------------------
@@ -332,9 +345,9 @@ about complaining. Within their filters these sections are near-complete.
 ==============================================================================
 12.  OUTPUT
 ==============================================================================
-data/respondents_clean.csv   338 x 262
+data/respondents_clean.csv   338 x 258
 data/children_clean.csv      351 x 28
-data/codebook.csv            262 variables
+data/codebook.csv            258 variables
 
 All three files are de-identified: no names, telephone numbers, GPS
 coordinates, device identifiers or free-text observations.
