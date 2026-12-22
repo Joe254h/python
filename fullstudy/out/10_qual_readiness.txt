@@ -1,0 +1,164 @@
+QUALITATIVE AND FACILITY INSTRUMENTS: READINESS AND COVERAGE
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 22 December 2026, 09:41
+
+==============================================================================
+1.  WHAT DATA EXISTS
+==============================================================================
+  Instrument                                         Submissions
+  --------------------------------------------------------------
+  Trader Questionnaire                                      338
+  KII Department of Trade                                     0
+  KII Department of Health                                    0
+  KII Market Master                                           0
+  KII Market Committee Chair                                  0
+  KII Representative of Persons with Disabilities             0
+  KII Manager, County Children's Rescue Centre                0
+  FGD Women Traders                                           0
+  FGD Women and Men Traders                                   0
+  FGD Parents with Disabilities                               0
+  FGD Parents of Children with Disabilities                   0
+  Market Space and Accessibility Audit                        0
+
+  Eleven instruments are deployed and hold no data. The trader questionnaire
+  is the only instrument with submissions. Counts were taken from each form's
+  data endpoint rather than from asset metadata, because a cached metadata
+  count can lag behind.
+
+  Nothing in this report analyses interview or facility data, because none
+  exists. What follows checks whether the instruments will answer the
+  objectives when they are fielded.
+
+==============================================================================
+2.  INSTRUMENT INVENTORY
+==============================================================================
+  Instrument                      Qs  photos  sections  probes  objectives tagged
+  ----------------------------------------------------------------------------------------
+  Facility_Audit                  41       1        10      43  
+  FGD_Parents_Children_Dis        40       2        11      19  O2 O3 O4
+  FGD_Parents_Disabilities        38       2        11      16  O2 O3 O4
+  FGD_Women_and_Men               48       1        12      19  O1 O2 O3 O4
+  FGD_Women_Traders               41       2        12      17  O2 O3 O4
+  KII_Committee_Chair             44       0         9      18  
+  KII_Dept_Health                 43       0         9      17  
+  KII_Dept_Trade                  45       0        14      13  O4
+  KII_Market_Master               52       2        11      19  
+  KII_PWD_Rep                     48       0        10      14  O1 O2 O3 O4
+  KII_Rescue_Centre               39       0        10      12  O1 O3 O4
+
+  11 instruments, 479 questions in total.
+  The instruments are substantial and carry interviewer probes in the hint
+  field, which is the right place for them: a probe in the hint is visible to
+  the interviewer and is not read out.
+
+==============================================================================
+3.  COVERAGE AGAINST THE SAMPLING PLAN
+==============================================================================
+Draft Proposal s3.3.2 names the informant groups. Each is set against the
+instruments that exist.
+  Department of Trade, Industrialization, Tourism, Co-operatives  2          Ready, no data
+  Department of Education, Technical Training, Gender, Social Pr  2          NO INSTRUMENT
+  Department of Finance and Economic Planning (CECM and one dire  2          NO INSTRUMENT
+  Department of Health Services (CECM and one director)           2          Ready, no data
+  Market masters, 8 markets                                       8          Ready, no data
+  Market traders' committee chairpersons, 8 markets               8          Ready, no data
+  Childcare providers                                             4          Partial, one provider type only
+  Representatives of persons with disabilities, one woman and on  2          Ready, no data
+  Development partners and NGOs                                   1          NO INSTRUMENT
+  FGD, women traders                                              3 groups   Ready, no data
+  FGD, men traders                                                3 groups   NO INSTRUMENT
+  FGD, women and men together                                     1 group    Ready, no data
+  FGD, caregivers with disabilities                               1 group    Ready, no data
+  FGD, caregivers of children with disabilities                   1 group    Ready, no data
+  Facility assessment, 8 markets plus the 64-Iconic site          9 sites    Ready, no data
+
+3.1  Gaps in the instrument set
+-------------------------------
+  Four groups in the sampling plan have no instrument.
+
+  Department of Education, Technical Training, Gender, Social Protection and Culture
+    This department holds ECDE. The Department of Trade instrument itself asks which department holds the mandate for market-based childcare and lists Education (ECDE) first among the options, so the study already treats it as the likely answer. Caregiver qualification standards and any posting of county ECDE staff sit here, and the choice experiment found caregiver training and ratio to be the most valued feature of all, worth KES 48 per child per day.
+
+  Department of Finance and Economic Planning
+    The survey evidence points at a financing gap that the parent fee cannot close: revenue per place is maximised at KES 100 per day, and 73 per cent of traders support a market-wide surcharge at a median of KES 50. Both are Finance decisions and no instrument asks Finance about either.
+
+  Development partners and NGOs
+    Named in the plan to identify technical and financial support, models and co-financing. With the parent fee unable to fund the service traders describe, this is the group that might close the gap.
+
+  FGD with men traders
+    The plan plans three men-only groups and there is no guide for them. 48 of the 338 survey respondents are men, and the survey found a sharp gender difference in exposure: 73 per cent of women lost trading days to childcare against 33 per cent of men. The women-and-men guide exists and is not a substitute, because a mixed group is where the norms are performed rather than described.
+
+
+3.2  Childcare providers
+------------------------
+  The plan plans four provider interviews to cover delivery models, staffing
+  and caregiver competencies, costs, child safety, nutrition and quality
+  standards. One provider instrument exists, for the manager of the county
+  children's rescue centre. A rescue centre is a residential child protection
+  facility rather than a day crèche, so it answers the safeguarding and
+  standards questions well and the operating-model and fee questions less well.
+  Three further provider interviews are planned and the same guide will serve
+  them, though the operating-cost questions should be checked against a day
+  provider before it is used for one.
+
+==============================================================================
+4.  OBJECTIVE COVERAGE ACROSS THE INSTRUMENT SET
+==============================================================================
+Section headings in the FGD guides and two of the KII guides carry objective
+tags. The facility audit and four KII guides carry none, so coverage there is
+read from the section headings instead.
+
+  (i) Feasibility and implementation readiness
+    Facility audit (all sections), KII Trade (legal and regulatory, existing structure, budget and staffing), KII Health (standards, licensing, inspection), KII Market Master, KII Committee Chair, FGD women and men, KII rescue centre, KII disability representative
+
+  (ii) Demand, preferences and willingness to pay
+    FGD women traders, FGD women and men, FGD caregivers with disabilities, FGD caregivers of children with disabilities, KII Committee Chair (demand and preferences), KII Trade (demand and equity). The trader survey already answers this objective and the groups are there to explain it.
+
+  (iii) Inclusion and accessibility
+    Facility audit (accessibility section), KII disability representative, FGD caregivers with disabilities, FGD caregivers of children with disabilities, KII Trade (disability-inclusion policy), KII rescue centre
+
+  (iv) Trade-offs, cost and sustainability
+    KII Trade (costs, financing and sustainability), KII Health, KII Market Master, KII Committee Chair (governance), all four FGDs (who should run it), KII rescue centre
+
+  Objective (iii) is the one the survey cannot answer, and the instrument set
+  does cover it: the facility audit measures physical accessibility directly,
+  and three guides ask caregivers and a disability representative what is
+  needed. Fielding those four is what closes the gap identified in the note on
+  Objective (iii), and it closes it more cheaply than the purposive-sample
+  addendum does.
+
+==============================================================================
+5.  THE FACILITY AUDIT
+==============================================================================
+Sections:
+  - Market Identification & Audit Protocol
+  - 2. Existing Structure & 3. Capacity
+  - 4. Water Supply
+  - 5. Sanitation Facilities
+  - 6. Kitchen & Food Preparation
+  - 7. Environmental Safety & Hazard Proximity
+  - 8. Accessibility & Disability Inclusion
+  - 9. Ventilation, Lighting & Utilities
+  - 10. Photo Log & Verification
+  - Audit Verification & Sign-off
+
+This is the instrument that answers Objective (i) on physical readiness, and
+it is the one the findings report currently has to leave open. The report says
+a service at 64-Iconic will be used if it is close, open long and staffed by
+trained carers. Whether the structure can be made to meet minimum standards,
+and at what cost, is a facility-audit question and nothing in the survey
+substitutes for it.
+
+Nine sites are planned. The audit is structured rather than open-ended, so it
+produces a readiness score per site that can go straight into the options
+appraisal. 11_qual_analysis.R scores it once the data exists.
+
+==============================================================================
+6.  WHAT TO DO
+==============================================================================
+  1. Field the facility audit at all nine sites first. It is structured, it needs no transcription, and it answers the feasibility objective the survey cannot. It is also the shortest route to a defensible cost estimate for the retrofit.
+  2. Field the four disability-related instruments next: the facility audit's accessibility section, the disability representative interview, and the two caregiver focus groups. Together these close the Objective (iii) gap, and they are cheaper than the purposive-sample addendum. Run the addendum only if these four leave the design requirements unclear.
+  3. Build the four missing instruments before the remaining fieldwork: Education and Gender, Finance, development partners, and a men-only focus group guide. The men-only guide can be adapted from the women traders guide; the two department guides can be adapted from the Department of Trade guide, which is the closest in structure.
+  4. Check the provider guide against a day-crèche operator before using it for the three provider interviews beyond the rescue centre.
+  5. Decide how transcripts will be handled. The guides record open answers in Kobo and audio separately, so the analysis depends on transcripts that Kobo will not hold. Agree the file naming, storage and consent position before fieldwork, not after.
+  6. Keep the recording file name field populated. Every guide has it, and it is the only link between a Kobo session record and its transcript.

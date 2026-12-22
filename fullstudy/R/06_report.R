@@ -57,6 +57,17 @@ tbl <- function(df, caption) {
   autofit(ft)
 }
 
+# Figures are placed where the narrative needs them, each with a caption.
+figno <- 0
+add_figure <- function(path, caption, width = 6.3) {
+  if (!file.exists(path)) return(invisible())
+  figno <<- figno + 1
+  h <- width * (if (grepl("fig1", path)) 0.70 else if (grepl("fig2", path)) 0.65 else 0.62)
+  doc <<- body_add_img(doc, path, width = width, height = h)
+  doc <<- body_add_par(doc, paste0("Figure ", figno, ". ", caption), style = "Normal")
+  doc <<- body_add_par(doc, "", style = "Normal")
+}
+
 doc <- read_docx()
 H1 <- function(t) body_add_par(doc, t, style = "heading 1")
 H2 <- function(t) body_add_par(doc, t, style = "heading 2")
@@ -271,6 +282,12 @@ doc <- body_add_par(doc, paste0(
   ". Joint county and private management is indistinguishable from county management on its own ",
   "(p = ", sprintf("%.2f", cf["f_operatorCounty + private", "Pr(>|z|)"]), ")."), style = "Normal")
 
+add_figure("out/figures/fig1_wtp.png",
+  paste0("What each service feature is worth, against the least attractive level on ",
+         "that attribute. Points are willingness to pay in shillings per child per day; ",
+         "bars are 95 per cent intervals. Grey marks a feature whose interval spans zero, ",
+         "meaning traders did not trade money for it either way."))
+
 doc <- body_add_par(doc, "4.4 Accessibility", style = "heading 2")
 doc <- body_add_par(doc, paste0(
   "Neither accessibility level affects choices. The joint test that both are zero gives chi-square ",
@@ -308,6 +325,11 @@ ld <- data.frame(
   `Definitely or might use` = sprintf("%.1f", 100 * colMeans(Mx <= 2, na.rm = TRUE)),
   check.names = FALSE)
 doc <- body_add_flextable(doc, tbl(ld, "Table 4.5. Uptake at each fee level, per cent of traders"))
+add_figure("out/figures/fig2_demand.png",
+  paste0("Share of traders who would use the service at each fee. Definite and possible ",
+         "uptake are kept apart, because a trader who says they might use a service is ",
+         "not a trader who will."))
+
 doc <- body_add_par(doc, paste0(
   "Definite uptake holds above 84 per cent to KES 50, sits at ",
   sprintf("%.0f", 100 * mean(Mx[, "g1_kes_100"] == 1, na.rm = TRUE)),
@@ -315,6 +337,11 @@ doc <- body_add_par(doc, paste0(
   "at KES 100, because above that the loss of users outweighs the higher fee. A county pricing for ",
   "cost recovery should not go above KES 100; a county pricing for coverage should go below it."),
   style = "Normal")
+add_figure("out/figures/fig3_revenue.png",
+  paste0("Monthly revenue per 100 eligible traders at each fee, using definite uptake ",
+         "over 26 trading days. The fall in users above KES 100 more than offsets the ",
+         "higher fee, so revenue per place peaks there."))
+
 doc <- body_add_par(doc, paste0(
   pct(mean(decode(d$g4_payment_frequency_pref, "g4_payment_frequency_pref") == "Per day", na.rm = TRUE)),
   " of traders want to pay daily and ",

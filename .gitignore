@@ -5,3 +5,4 @@ fullstudy/data/*_identifiable*
 
 # Synthetic fixture must never be copied in and left as real data
 fullstudy/data/raw/addendum_raw.json
+fullstudy/data/raw/qual/

@@ -19,6 +19,17 @@ source("R/06_report.R")       # findings report as a Word document
 source("R/07_inclusion_note.R") # note to the county on Objective (iii)
 source("R/08_section_h_addendum.R") # addendum protocol and instrument
 source("R/09_addendum_analysis.R")  # analysis of the addendum, once fielded
+source("R/10_qual_readiness.R")     # readiness and coverage of the qualitative set
+source("R/11_qual_analysis.R")      # facility audit, KIIs and FGDs, once fielded
+source("R/13_build_reports.R")      # a Word report per analysis
+source("R/14_figures.R")            # the three charts
+```
+
+Then, from a shell:
+
+```sh
+python3 tools/build_deck.py        # results, findings and discussion deck
+python3 tools/check_alignment.py   # verify every document agrees
 ```
 
 `09_addendum_analysis.R` exits with a message if no addendum export is present,
@@ -112,6 +123,31 @@ specifies. It has been exercised on `tests/SYNTHETIC_addendum_fixture.json` and
 not on real data, because fieldwork has not taken place. That fixture is
 invented; see `tests/README.md` before using it.
 
+## Keeping the documents aligned
+
+`R/00_figures.R` computes every headline figure once and writes `out/figures.csv`.
+Every report, the note, the addendum and the deck read from it, so none of them
+recomputes a number and they cannot drift apart.
+
+`tools/check_alignment.py` verifies this. It reads all fourteen documents, Word,
+plain text and PowerPoint, finds each claim by its wording and checks the number
+against `out/figures.csv`. It exits non-zero on a contradiction, so it can gate a
+release. Percentages carry a tolerance of 0.5 because the deck prints them to
+zero decimals where the reports print one; counts carry none, because a count
+that differs by one is wrong.
+
+Run it after any change to the analysis or the prose.
+
+## The qualitative instruments
+
+As of 22 December 2026 the trader survey is the only instrument with data.
+Eleven others are deployed and empty: six key informant guides, four focus group
+guides and the facility audit. `10_qual_readiness.R` audits the set against the
+sampling plan in proposal section 3.3.2 and reports four groups that have no
+instrument at all, including the three men-only focus groups the plan calls for.
+`11_qual_analysis.R` is the analysis for all three streams and runs once exports
+are placed in `data/raw/qual/`.
+
 ## One trap worth knowing
 
 `tab1()` sorts by frequency, so the order it prints is not the order of the
@@ -131,7 +167,11 @@ deployed form.
 | `out/04_wtp_report.txt` | Payment card, demand and revenue schedule |
 | `out/05_reliability_report.txt` | Reliability and validity |
 | `out/tables/*.csv` | Tables for the report and the options appraisal |
-| `out/Childcare_Study_Findings_Report.docx` | Findings report |
+| `out/Childcare_Study_Findings_Report.docx` | Findings report, with three figures |
+| `out/Childcare_Study_Results_and_Findings.pptx` | 21-slide results, findings and discussion deck |
+| `out/reports/*.docx` | A Word report for each analysis |
+| `out/figures/*.png` | The three charts |
+| `out/figures.csv` | Every headline figure, the single source of truth |
 | `out/Note_on_Objective_iii_Inclusion.docx` | Note to the county on the inclusion objective |
 | `out/Addendum_Section_H_Purposive_Sample.docx` | Addendum protocol and instrument |
 | `out/Addendum_Section_H_KoboForm.xlsx` | The addendum as a deployable XLSForm |
