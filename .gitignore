@@ -15,3 +15,11 @@ fullstudy/data/respondents_clean.csv
 fullstudy/data/children_clean.csv
 fullstudy/data/dce_long.csv
 fullstudy/data/clean.rds
+
+# Incident documentation stays out of this repository. It names the superseded
+# commit SHAs and sets out which variable combinations re-identify respondents,
+# which on a public repository is a signpost to the data for as long as the old
+# objects remain reachable. Both documents were delivered to the study lead
+# directly.
+fullstudy/docs/DATA_EXPOSURE_NOTE.md
+fullstudy/docs/GitHub_Support_Request.md
