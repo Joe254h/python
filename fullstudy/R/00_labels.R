@@ -106,3 +106,39 @@ tabmulti <- function(d, var) {
   rownames(out) <- NULL
   out
 }
+
+# ---------------------------------------------------------------------------
+# Resolving a code from its label
+#
+# tab1() sorts by frequency, so the order it prints is not the code order. Any
+# logic written against a code read off that output can silently invert: on
+# h17_ncpwd_registration, "Neither" is code 4 and appears first because 329
+# respondents chose it. These helpers take the label instead, so the code is
+# looked up in the deployed form and cannot be transposed.
+# ---------------------------------------------------------------------------
+
+# Codes in `var` whose label matches `pattern` (a case-insensitive regex).
+code_of <- function(var, pattern) {
+  if (!var %in% names(VAR_LIST)) stop(var, " is not a coded question")
+  lv <- LISTS[[VAR_LIST[[var]]]]
+  hit <- names(lv)[grepl(pattern, clean_label(lv), ignore.case = TRUE)]
+  if (!length(hit)) stop("No label in ", var, " matches ", sQuote(pattern),
+                         ". Labels: ", paste(clean_label(lv), collapse = " | "))
+  hit
+}
+
+# Share of valid answers to `var` whose label matches `pattern`.
+# `exclude` drops answers before taking the denominator, e.g. "Don't know".
+share_of <- function(d, var, pattern, exclude = NULL) {
+  x <- decode(d[[var]], var)
+  x <- x[!is.na(x)]
+  if (!is.null(exclude)) x <- x[!grepl(exclude, x, ignore.case = TRUE)]
+  if (!length(x)) return(NA_real_)
+  mean(grepl(pattern, x, ignore.case = TRUE))
+}
+
+# Count of answers to `var` whose label matches `pattern`.
+count_of <- function(d, var, pattern) {
+  x <- decode(d[[var]], var)
+  sum(grepl(pattern, x, ignore.case = TRUE), na.rm = TRUE)
+}

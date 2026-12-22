@@ -90,8 +90,10 @@ doc <- body_add_par(doc, paste0(
 
 # ---------------------------------------------------------------------------
 doc <- body_add_par(doc, "2. Headline findings", style = "heading 1")
-unmet <- mean(num(d$b30_unmet_childcare_need) == 1, na.rm = TRUE)
-lostd <- mean(num(d$b27_lost_trading_days) == 1, na.rm = TRUE)
+# Shares are resolved by answer label, not by code number: tab1() sorts by
+# frequency, so a code read off its output can be the wrong one.
+unmet <- share_of(d, "b30_unmet_childcare_need", "^Yes$")
+lostd <- share_of(d, "b27_lost_trading_days", "^Yes$")
 lost_amt <- median(num(d$b27c_income_lost)[num(d$b27c_income_lost) > 0], na.rm = TRUE)
 stall <- mean(decode(k$c7_primary_care, "c7_primary_care") == "With me at the stall", na.rm = TRUE)
 reg   <- mean(decode(k$c7_primary_care, "c7_primary_care") == "Registered daycare / ECD centre", na.rm = TRUE)
@@ -181,7 +183,7 @@ doc <- body_add_par(doc, "4. Findings", style = "heading 1")
 doc <- body_add_par(doc, "4.1 Who was interviewed", style = "heading 2")
 # Denominator is all respondents, matching the descriptive report. One
 # respondent answered "Other / prefers not to say".
-fem <- mean(num(d$b2_sex) == 1, na.rm = TRUE)
+fem <- share_of(d, "b2_sex", "^Female$")
 doc <- body_add_par(doc, paste0(
   "Respondents are ", pct(fem), " women, median age ", median(num(d$b1_age), na.rm = TRUE),
   ", with a median of ", median(num(d$b3_years_selling), na.rm = TRUE),
@@ -281,12 +283,12 @@ doc <- body_add_par(doc, paste0(
   "Four respondents met the Washington Group disability threshold and five reported a child aged 0 ",
   "to 8 with a disability. Those numbers describe; they cannot support inference, and no separate ",
   "choice model is possible for them. At the same time, traders back inclusion as a rule: ",
-  pct(mean(num(d$h15_mandatory_inclusion) == 1, na.rm = TRUE)),
+  pct(share_of(d, "h15_mandatory_inclusion", "^Yes, all of them$")),
   " say every childcare space in county markets should be required to accept children with ",
   "disabilities, a further ",
-  pct(mean(num(d$h15_mandatory_inclusion) == 2, na.rm = TRUE)),
+  pct(share_of(d, "h15_mandatory_inclusion", "^Only County-run")),
   " would require it of county-run spaces only, and ",
-  pct(mean(num(d$h15_mandatory_inclusion) == 4, na.rm = TRUE)),
+  pct(share_of(d, "h15_mandatory_inclusion", "^No$")),
   " say no space should be required to. Refusal to make an accommodation is the inclusion barrier ",
   "traders name most often."), style = "Normal")
 doc <- body_add_par(doc, paste0(
@@ -351,13 +353,13 @@ doc <- body_add_par(doc, paste0(
   "and urban traders least, so the same fee bites harder outside Eldoret."), style = "Normal")
 doc <- body_add_par(doc, paste0(
   "The gender difference is in exposure rather than preference. ",
-  pct(mean(num(d$b27_lost_trading_days)[d$sex == "Female"] == 1, na.rm = TRUE)),
+  pct(share_of(d[d$sex == "Female", ], "b27_lost_trading_days", "^Yes$")),
   " of women lost trading days to childcare against ",
-  pct(mean(num(d$b27_lost_trading_days)[d$sex == "Male"] == 1, na.rm = TRUE)),
+  pct(share_of(d[d$sex == "Male", ], "b27_lost_trading_days", "^Yes$")),
   " of men (p < 0.001), and ",
-  pct(mean(num(d$b30_unmet_childcare_need)[d$sex == "Female"] == 1, na.rm = TRUE)),
+  pct(share_of(d[d$sex == "Female", ], "b30_unmet_childcare_need", "^Yes$")),
   " of women report unmet need against ",
-  pct(mean(num(d$b30_unmet_childcare_need)[d$sex == "Male"] == 1, na.rm = TRUE)),
+  pct(share_of(d[d$sex == "Male", ], "b30_unmet_childcare_need", "^Yes$")),
   " of men. Women and men want the same service; women are paying more for its absence."),
   style = "Normal")
 
@@ -375,7 +377,7 @@ opt <- data.frame(
     paste0("One trained caregiver per five children is worth ",
            kes(wtp("f_careTrained, 1:5")[1]), " per day, the highest-valued feature."),
     paste0("No willingness to pay for it, but ",
-           pct(mean(num(d$h15_mandatory_inclusion) == 1, na.rm = TRUE)),
+           pct(share_of(d, "h15_mandatory_inclusion", "^Yes, all of them$")),
            " would require every market space to accept children with disabilities."),
     "73% support a market-wide surcharge at a median KES 50 per day."),
   `Implication for the decision` = c(
@@ -430,7 +432,7 @@ recs <- c(
          "contracted, use the joint county and operator arrangement, which traders do not discount."),
   paste0("Mandate physical accessibility and disability training as licence conditions and fund them ",
          "centrally. Traders place no fee value on either, while ",
-         pct(mean(num(d$h15_mandatory_inclusion) == 1, na.rm = TRUE)),
+         pct(share_of(d, "h15_mandatory_inclusion", "^Yes, all of them$")),
          " would require every market space to accept children with disabilities."),
   paste0("Model the market-wide surcharge as the financing gap-filler. 73% support it at a median ",
          "KES 50 per day, and the parent fee alone will not fund the service traders describe."),

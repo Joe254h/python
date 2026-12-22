@@ -16,6 +16,7 @@ source("R/03_descriptives.R") # descriptive analysis by objective
 source("R/04_wtp_ladder.R")   # payment card, demand and revenue schedule
 source("R/05_reliability.R")  # Cronbach's alpha, construct validity
 source("R/06_report.R")       # findings report as a Word document
+source("R/07_inclusion_note.R") # note to the county on Objective (iii)
 ```
 
 `R/00_labels.R` is sourced by the others and reads the deployed form's own
@@ -77,6 +78,21 @@ payment card and the measurement properties of the three multi-item batteries.
 it is read from the fitted models and the cleaned data, so the prose cannot
 drift from the analysis when the data are refreshed.
 
+`07_inclusion_note.R` writes the note to the county on Objective (iii). The
+survey identified 4 respondents meeting the Washington Group threshold and 5
+reporting a child with a disability, and 161 of the 351 children listed were
+never screened, because question C12 opens only at age 2 while the study covers
+ages 0 to 3.
+
+## One trap worth knowing
+
+`tab1()` sorts by frequency, so the order it prints is not the order of the
+answer codes. On `h17_ncpwd_registration`, "Neither" is code 4 and prints first
+because 329 respondents chose it. Logic written against a code read off that
+output can invert silently. Use `share_of()`, `count_of()` and `code_of()` from
+`R/00_labels.R` instead: they take the answer label and look the code up in the
+deployed form.
+
 ## Output
 
 | File | Contents |
@@ -88,3 +104,4 @@ drift from the analysis when the data are refreshed.
 | `out/05_reliability_report.txt` | Reliability and validity |
 | `out/tables/*.csv` | Tables for the report and the options appraisal |
 | `out/Childcare_Study_Findings_Report.docx` | Findings report |
+| `out/Note_on_Objective_iii_Inclusion.docx` | Note to the county on the inclusion objective |
