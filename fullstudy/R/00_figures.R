@@ -15,6 +15,19 @@ if (!exists("LISTS")) source("R/00_labels.R")
 .num <- function(x) suppressWarnings(as.numeric(x))
 
 FIG <- local({
+  # This reads what the earlier scripts produced, so it cannot run on a fresh
+  # clone until they have. Say so, rather than failing on a missing file.
+  need <- c("data/respondents_clean.csv" = "R/01_clean.R",
+            "data/children_clean.csv"    = "R/01_clean.R",
+            "out/dce_models.rds"         = "R/02_dce.R")
+  missing <- need[!file.exists(names(need))]
+  if (length(missing)) {
+    stop("00_figures.R reads the output of the earlier scripts, and these are not ",
+         "there yet:\n",
+         paste0("  ", names(missing), "  produced by ", unname(missing), collapse = "\n"),
+         "\nRun R/01_clean.R and R/02_dce.R first. See README.md for the order.",
+         call. = FALSE)
+  }
   d <- read.csv("data/respondents_clean.csv", stringsAsFactors = FALSE, colClasses = "character")
   d[] <- lapply(d, function(x) { x[trimws(x) == ""] <- NA; x })
   k <- read.csv("data/children_clean.csv", stringsAsFactors = FALSE, colClasses = "character")

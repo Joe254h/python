@@ -23,3 +23,5 @@ fullstudy/data/clean.rds
 # directly.
 fullstudy/docs/DATA_EXPOSURE_NOTE.md
 fullstudy/docs/GitHub_Support_Request.md
+fullstudy/docs/SPLIT_INSTRUCTIONS.md
+fullstudy/docs/*.bundle
