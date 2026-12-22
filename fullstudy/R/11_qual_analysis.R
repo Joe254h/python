@@ -32,7 +32,10 @@ INSTRUMENTS <- c(
   "Facility_Audit", "KII_Dept_Trade", "KII_Dept_Health", "KII_Market_Master",
   "KII_Committee_Chair", "KII_PWD_Rep", "KII_Rescue_Centre",
   "FGD_Women_Traders", "FGD_Women_and_Men", "FGD_Parents_Disabilities",
-  "FGD_Parents_Children_Dis")
+  "FGD_Parents_Children_Dis",
+  # Built to fill the gaps the readiness audit found in the sampling plan.
+  "KII_Dept_Education", "KII_Dept_Finance", "KII_Development_Partner",
+  "FGD_Men_Traders")
 
 present <- INSTRUMENTS[file.exists(file.path(RAW, paste0(INSTRUMENTS, ".json")))]
 if (!length(present)) {
@@ -248,10 +251,14 @@ if (length(kiis)) {
   rule("2.  KEY INFORMANT INTERVIEWS")
   GROUP_LABEL <- c(
     KII_Dept_Trade = "Department of Trade", KII_Dept_Health = "Department of Health",
+    KII_Dept_Education = "Education, Gender and Social Protection",
+    KII_Dept_Finance = "Finance and Economic Planning",
     KII_Market_Master = "Market masters", KII_Committee_Chair = "Committee chairs",
-    KII_PWD_Rep = "Disability representatives", KII_Rescue_Centre = "Childcare providers")
-  PLANNED <- c(KII_Dept_Trade = 2, KII_Dept_Health = 2, KII_Market_Master = 8,
-               KII_Committee_Chair = 8, KII_PWD_Rep = 2, KII_Rescue_Centre = 4)
+    KII_PWD_Rep = "Disability representatives", KII_Rescue_Centre = "Childcare providers",
+    KII_Development_Partner = "Development partners and NGOs")
+  PLANNED <- c(KII_Dept_Trade = 2, KII_Dept_Health = 2, KII_Dept_Education = 2,
+               KII_Dept_Finance = 2, KII_Market_Master = 8, KII_Committee_Chair = 8,
+               KII_PWD_Rep = 2, KII_Rescue_Centre = 4, KII_Development_Partner = 1)
 
   sub_("2.1  Sessions completed against the plan")
   say(sprintf("  %-32s %9s %9s %s", "Informant group", "planned", "done", "status"))
@@ -345,10 +352,11 @@ fgds <- intersect(present, grep("^FGD_", INSTRUMENTS, value = TRUE))
 if (length(fgds)) {
   rule("3.  FOCUS GROUP DISCUSSIONS")
   FG_LABEL <- c(FGD_Women_Traders = "Women traders",
+                FGD_Men_Traders = "Men traders",
                 FGD_Women_and_Men = "Women and men together",
                 FGD_Parents_Disabilities = "Caregivers with disabilities",
                 FGD_Parents_Children_Dis = "Caregivers of children with disabilities")
-  FG_PLANNED <- c(FGD_Women_Traders = 3, FGD_Women_and_Men = 1,
+  FG_PLANNED <- c(FGD_Women_Traders = 3, FGD_Men_Traders = 3, FGD_Women_and_Men = 1,
                   FGD_Parents_Disabilities = 1, FGD_Parents_Children_Dis = 1)
 
   sub_("3.1  Groups held against the plan")
@@ -358,10 +366,9 @@ if (length(fgds)) {
     d <- load_export(k); n <- if (is.null(d)) 0 else nrow(d)
     say(sprintf("  %-42s %9d %7d", FG_LABEL[[k]], FG_PLANNED[[k]], n))
   }
-  say(sprintf("  %-42s %9d %7s", "Men traders", 3, "no guide"))
   say("")
-  say("  The plan plans three men-only groups and no guide exists for them. See")
-  say("  out/10_qual_readiness.txt section 3.1.")
+  say("  The men-only guide was built in December 2026 to fill the gap the readiness")
+  say("  audit found; see out/instruments/fgd_men_traders.xlsx.")
 
   sub_("3.2  Group composition")
   say("  Each guide records participants individually. Composition is checked")

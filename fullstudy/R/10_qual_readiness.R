@@ -50,7 +50,8 @@ say(sprintf("  %-50s %10s", "Instrument", "Submissions"))
 say("  ", strrep("-", 62))
 for (n in names(SUBS)) say(sprintf("  %-50s %10d", n, SUBS[[n]]))
 say("")
-say("  Eleven instruments are deployed and hold no data. The trader questionnaire")
+say("  Eleven instruments are deployed and hold no data, and four more have been")
+say("  built and not yet deployed. The trader questionnaire")
 say("  is the only instrument with submissions. Counts were taken from each form's")
 say("  data endpoint rather than from asset metadata, because a cached metadata")
 say("  count can lag behind.")
@@ -116,25 +117,32 @@ cov <- data.frame(
   Planned = c("2", "2", "2", "2", "8", "8", "4", "2", "1",
               "3 groups", "3 groups", "1 group", "1 group", "1 group", "9 sites"),
   Instrument = c(
-    "KII Department of Trade", "none", "none", "KII Department of Health",
+    "KII Department of Trade", "KII Education, Gender and Social Protection",
+    "KII Finance and Economic Planning", "KII Department of Health",
     "KII Market Master", "KII Market Committee Chair",
     "KII Manager, County Children's Rescue Centre",
-    "KII Representative of Persons with Disabilities", "none",
-    "FGD Women Traders", "none", "FGD Women and Men Traders",
+    "KII Representative of Persons with Disabilities", "KII Development Partner or NGO",
+    "FGD Women Traders", "FGD Men Traders", "FGD Women and Men Traders",
     "FGD Parents with Disabilities", "FGD Parents of Children with Disabilities",
     "Market Space and Accessibility Audit"),
-  Status = c("Ready, no data", "NO INSTRUMENT", "NO INSTRUMENT", "Ready, no data",
-             "Ready, no data", "Ready, no data", "Partial, one provider type only",
-             "Ready, no data", "NO INSTRUMENT", "Ready, no data", "NO INSTRUMENT",
-             "Ready, no data", "Ready, no data", "Ready, no data", "Ready, no data"),
+  Status = c("Deployed, no data", "Built, not deployed", "Built, not deployed",
+             "Deployed, no data", "Deployed, no data", "Deployed, no data",
+             "Partial, one provider type only", "Deployed, no data",
+             "Built, not deployed", "Deployed, no data", "Built, not deployed",
+             "Deployed, no data", "Deployed, no data", "Deployed, no data",
+             "Deployed, no data"),
   check.names = FALSE, stringsAsFactors = FALSE)
 for (i in seq_len(nrow(cov)))
   say(sprintf("  %-62s  %-9s  %s", substr(cov$`Planned informant group`[i], 1, 62),
               cov$Planned[i], cov$Status[i]))
 write.csv(cov, "out/tables/t15_qual_coverage.csv", row.names = FALSE)
 
-sub_("3.1  Gaps in the instrument set")
-say("  Four groups in the sampling plan have no instrument.")
+sub_("3.1  Gaps in the instrument set, and how they were closed")
+say("  Four groups in the sampling plan had no instrument. All four were built in")
+say("  December 2026 and are in out/instruments/, ready to upload to KoboToolbox.")
+say("  Each follows the structure of the deployed guides, so answers pool where the")
+say("  items are comparable, and each carries probes written against what the trader")
+say("  survey found rather than restating it.")
 say("")
 gaps <- data.frame(
   Gap = c("Department of Education, Technical Training, Gender, Social Protection and Culture",
@@ -155,15 +163,18 @@ gaps <- data.frame(
     paste0("Named in the plan to identify technical and financial support, models and ",
            "co-financing. With the parent fee unable to fund the service traders describe, ",
            "this is the group that might close the gap."),
-    paste0("The plan plans three men-only groups and there is no guide for them. 48 of the ",
-           "338 survey respondents are men, and the survey found a sharp gender difference ",
+    paste0("The sampling plan calls for three men-only groups and none had a guide. 48 of ",
+           "the 338 survey respondents are men, and the survey found a sharp gender difference ",
            "in exposure: 73 per cent of women lost trading days to childcare against 33 per ",
            "cent of men. The women-and-men guide exists and is not a substitute, because a ",
            "mixed group is where the norms are performed rather than described.")),
   check.names = FALSE, stringsAsFactors = FALSE)
+built <- c("kii_dept_education.xlsx", "kii_dept_finance.xlsx",
+           "kii_development_partner.xlsx", "fgd_men_traders.xlsx")
 for (i in seq_len(nrow(gaps))) {
   say(sprintf("  %s", gaps$Gap[i]))
   say(sprintf("    %s", gaps$`Why it matters`[i]))
+  say(sprintf("    Built: out/instruments/%s", built[i]))
   say("")
 }
 
@@ -240,11 +251,12 @@ todo <- c(
          "caregiver focus groups. Together these close the Objective (iii) gap, and they ",
          "are cheaper than the purposive-sample addendum. Run the addendum only if these ",
          "four leave the design requirements unclear."),
-  paste0("Build the four missing instruments before the remaining fieldwork: Education ",
-         "and Gender, Finance, development partners, and a men-only focus group guide. ",
-         "The men-only guide can be adapted from the women traders guide; the two ",
-         "department guides can be adapted from the Department of Trade guide, which is ",
-         "the closest in structure."),
+  paste0("Deploy the four instruments in out/instruments/ as separate Kobo assets: ",
+         "Education and Gender, Finance, development partners, and the men-only focus ",
+         "group guide. They are built and validated; what remains is uploading them and ",
+         "scheduling the sessions. The Finance interview is the one to schedule first, ",
+         "because the fee ceiling and the surcharge are both Finance decisions and no ",
+         "other interview asks about either."),
   paste0("Check the provider guide against a day-crèche operator before using it for the ",
          "three provider interviews beyond the rescue centre."),
   paste0("Decide how transcripts will be handled. The guides record open answers in Kobo ",

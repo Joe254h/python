@@ -1,6 +1,6 @@
 QUALITATIVE AND FACILITY INSTRUMENTS: READINESS AND COVERAGE
 Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
-Generated: 22 December 2026, 09:41
+Generated: 22 December 2026, 13:14
 
 ==============================================================================
 1.  WHAT DATA EXISTS
@@ -20,7 +20,8 @@ Generated: 22 December 2026, 09:41
   FGD Parents of Children with Disabilities                   0
   Market Space and Accessibility Audit                        0
 
-  Eleven instruments are deployed and hold no data. The trader questionnaire
+  Eleven instruments are deployed and hold no data, and four more have been
+  built and not yet deployed. The trader questionnaire
   is the only instrument with submissions. Counts were taken from each form's
   data endpoint rather than from asset metadata, because a cached metadata
   count can lag behind.
@@ -56,37 +57,45 @@ Generated: 22 December 2026, 09:41
 ==============================================================================
 Draft Proposal s3.3.2 names the informant groups. Each is set against the
 instruments that exist.
-  Department of Trade, Industrialization, Tourism, Co-operatives  2          Ready, no data
-  Department of Education, Technical Training, Gender, Social Pr  2          NO INSTRUMENT
-  Department of Finance and Economic Planning (CECM and one dire  2          NO INSTRUMENT
-  Department of Health Services (CECM and one director)           2          Ready, no data
-  Market masters, 8 markets                                       8          Ready, no data
-  Market traders' committee chairpersons, 8 markets               8          Ready, no data
+  Department of Trade, Industrialization, Tourism, Co-operatives  2          Deployed, no data
+  Department of Education, Technical Training, Gender, Social Pr  2          Built, not deployed
+  Department of Finance and Economic Planning (CECM and one dire  2          Built, not deployed
+  Department of Health Services (CECM and one director)           2          Deployed, no data
+  Market masters, 8 markets                                       8          Deployed, no data
+  Market traders' committee chairpersons, 8 markets               8          Deployed, no data
   Childcare providers                                             4          Partial, one provider type only
-  Representatives of persons with disabilities, one woman and on  2          Ready, no data
-  Development partners and NGOs                                   1          NO INSTRUMENT
-  FGD, women traders                                              3 groups   Ready, no data
-  FGD, men traders                                                3 groups   NO INSTRUMENT
-  FGD, women and men together                                     1 group    Ready, no data
-  FGD, caregivers with disabilities                               1 group    Ready, no data
-  FGD, caregivers of children with disabilities                   1 group    Ready, no data
-  Facility assessment, 8 markets plus the 64-Iconic site          9 sites    Ready, no data
+  Representatives of persons with disabilities, one woman and on  2          Deployed, no data
+  Development partners and NGOs                                   1          Built, not deployed
+  FGD, women traders                                              3 groups   Deployed, no data
+  FGD, men traders                                                3 groups   Built, not deployed
+  FGD, women and men together                                     1 group    Deployed, no data
+  FGD, caregivers with disabilities                               1 group    Deployed, no data
+  FGD, caregivers of children with disabilities                   1 group    Deployed, no data
+  Facility assessment, 8 markets plus the 64-Iconic site          9 sites    Deployed, no data
 
-3.1  Gaps in the instrument set
--------------------------------
-  Four groups in the sampling plan have no instrument.
+3.1  Gaps in the instrument set, and how they were closed
+---------------------------------------------------------
+  Four groups in the sampling plan had no instrument. All four were built in
+  December 2026 and are in out/instruments/, ready to upload to KoboToolbox.
+  Each follows the structure of the deployed guides, so answers pool where the
+  items are comparable, and each carries probes written against what the trader
+  survey found rather than restating it.
 
   Department of Education, Technical Training, Gender, Social Protection and Culture
     This department holds ECDE. The Department of Trade instrument itself asks which department holds the mandate for market-based childcare and lists Education (ECDE) first among the options, so the study already treats it as the likely answer. Caregiver qualification standards and any posting of county ECDE staff sit here, and the choice experiment found caregiver training and ratio to be the most valued feature of all, worth KES 48 per child per day.
+    Built: out/instruments/kii_dept_education.xlsx
 
   Department of Finance and Economic Planning
     The survey evidence points at a financing gap that the parent fee cannot close: revenue per place is maximised at KES 100 per day, and 73 per cent of traders support a market-wide surcharge at a median of KES 50. Both are Finance decisions and no instrument asks Finance about either.
+    Built: out/instruments/kii_dept_finance.xlsx
 
   Development partners and NGOs
     Named in the plan to identify technical and financial support, models and co-financing. With the parent fee unable to fund the service traders describe, this is the group that might close the gap.
+    Built: out/instruments/kii_development_partner.xlsx
 
   FGD with men traders
-    The plan plans three men-only groups and there is no guide for them. 48 of the 338 survey respondents are men, and the survey found a sharp gender difference in exposure: 73 per cent of women lost trading days to childcare against 33 per cent of men. The women-and-men guide exists and is not a substitute, because a mixed group is where the norms are performed rather than described.
+    The sampling plan calls for three men-only groups and none had a guide. 48 of the 338 survey respondents are men, and the survey found a sharp gender difference in exposure: 73 per cent of women lost trading days to childcare against 33 per cent of men. The women-and-men guide exists and is not a substitute, because a mixed group is where the norms are performed rather than described.
+    Built: out/instruments/fgd_men_traders.xlsx
 
 
 3.2  Childcare providers
@@ -158,7 +167,7 @@ appraisal. 11_qual_analysis.R scores it once the data exists.
 ==============================================================================
   1. Field the facility audit at all nine sites first. It is structured, it needs no transcription, and it answers the feasibility objective the survey cannot. It is also the shortest route to a defensible cost estimate for the retrofit.
   2. Field the four disability-related instruments next: the facility audit's accessibility section, the disability representative interview, and the two caregiver focus groups. Together these close the Objective (iii) gap, and they are cheaper than the purposive-sample addendum. Run the addendum only if these four leave the design requirements unclear.
-  3. Build the four missing instruments before the remaining fieldwork: Education and Gender, Finance, development partners, and a men-only focus group guide. The men-only guide can be adapted from the women traders guide; the two department guides can be adapted from the Department of Trade guide, which is the closest in structure.
+  3. Deploy the four instruments in out/instruments/ as separate Kobo assets: Education and Gender, Finance, development partners, and the men-only focus group guide. They are built and validated; what remains is uploading them and scheduling the sessions. The Finance interview is the one to schedule first, because the fee ceiling and the surcharge are both Finance decisions and no other interview asks about either.
   4. Check the provider guide against a day-crèche operator before using it for the three provider interviews beyond the rescue centre.
   5. Decide how transcripts will be handled. The guides record open answers in Kobo and audio separately, so the analysis depends on transcripts that Kobo will not hold. Agree the file naming, storage and consent position before fieldwork, not after.
   6. Keep the recording file name field populated. Every guide has it, and it is the only link between a Kobo session record and its transcript.

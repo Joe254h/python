@@ -28,8 +28,10 @@ source("R/14_figures.R")            # the three charts
 Then, from a shell:
 
 ```sh
-python3 tools/build_deck.py        # results, findings and discussion deck
-python3 tools/check_alignment.py   # verify every document agrees
+python3 tools/build_deck.py                  # results, findings and discussion deck
+python3 tools/build_missing_instruments.py   # the four instruments the plan needs
+python3 tools/build_instrument_guide.py      # a readable Word version of those four
+python3 tools/check_alignment.py             # verify every document agrees
 ```
 
 `09_addendum_analysis.R` exits with a message if no addendum export is present,
@@ -148,6 +150,14 @@ instrument at all, including the three men-only focus groups the plan calls for.
 `11_qual_analysis.R` is the analysis for all three streams and runs once exports
 are placed in `data/raw/qual/`.
 
+The four missing instruments were built in December 2026 and are in
+`out/instruments/`, ready to upload to KoboToolbox as separate assets. Each
+follows the structure of the deployed guides so answers pool where items are
+comparable, and each carries probes written against what the trader survey
+found. `out/Four_New_Instruments.docx` is the readable version for briefing.
+Schedule Finance first: the fee ceiling and the market-wide surcharge are both
+Finance decisions and no other interview asks about either.
+
 ## One trap worth knowing
 
 `tab1()` sorts by frequency, so the order it prints is not the order of the
@@ -172,6 +182,8 @@ deployed form.
 | `out/reports/*.docx` | A Word report for each analysis |
 | `out/figures/*.png` | The three charts |
 | `out/figures.csv` | Every headline figure, the single source of truth |
+| `out/instruments/*.xlsx` | The four new instruments as deployable XLSForms |
+| `out/Four_New_Instruments.docx` | Readable version of those four, for briefing |
 | `out/Note_on_Objective_iii_Inclusion.docx` | Note to the county on the inclusion objective |
 | `out/Addendum_Section_H_Purposive_Sample.docx` | Addendum protocol and instrument |
 | `out/Addendum_Section_H_KoboForm.xlsx` | The addendum as a deployable XLSForm |
