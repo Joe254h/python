@@ -595,11 +595,12 @@ rule("12.  OUTPUT")
 write.csv(df,  "data/respondents_clean.csv", row.names = FALSE, na = "")
 write.csv(kdf, "data/children_clean.csv",    row.names = FALSE, na = "")
 
+# No example values. An example drawn from a free-text field is one respondent's
+# own words, and the codebook is shared more widely than the data.
 cb <- data.frame(variable = names(df),
                  n_populated = sapply(df, function(x) sum(!is.na(x))),
                  pct_populated = round(100 * sapply(df, function(x) mean(!is.na(x))), 1),
                  n_distinct = sapply(df, function(x) length(unique(na.omit(x)))),
-                 example = sapply(df, function(x) { v <- na.omit(x); if (!length(v)) "" else substr(v[1], 1, 40) }),
                  row.names = NULL, stringsAsFactors = FALSE)
 write.csv(cb, "data/codebook.csv", row.names = FALSE)
 
@@ -608,7 +609,13 @@ say("data/children_clean.csv      ", nrow(kdf), " x ", ncol(kdf))
 say("data/codebook.csv            ", nrow(cb),  " variables")
 say("")
 say("All three files are de-identified: no names, telephone numbers, GPS")
-say("coordinates, device identifiers or free-text observations.")
+say("coordinates, device identifiers, record keys or free-text observations.")
+say("")
+say("They are still individual-level records and are excluded from version control.")
+say("76 per cent of respondents are unique on market, age, sex, education and")
+say("marital status together, and every respondent reporting a disability is unique")
+say("on market, age and sex alone. De-identified is not anonymous: these files are")
+say("for the study team under the approved protocol, not for publication.")
 
 saveRDS(list(df = df, kdf = kdf, flags = flags), "data/clean.rds")
 close(QA)

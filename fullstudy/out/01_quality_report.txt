@@ -1,6 +1,6 @@
 DATA QUALITY ASSURANCE REPORT
 Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
-Generated: 22 December 2026, 13:17
+Generated: 22 December 2026, 17:10
 
 ==============================================================================
 1.  SOURCE AND STRUCTURE
@@ -350,4 +350,10 @@ data/children_clean.csv      351 x 28
 data/codebook.csv            258 variables
 
 All three files are de-identified: no names, telephone numbers, GPS
-coordinates, device identifiers or free-text observations.
+coordinates, device identifiers, record keys or free-text observations.
+
+They are still individual-level records and are excluded from version control.
+76 per cent of respondents are unique on market, age, sex, education and
+marital status together, and every respondent reporting a disability is unique
+on market, age and sex alone. De-identified is not anonymous: these files are
+for the study team under the approved protocol, not for publication.

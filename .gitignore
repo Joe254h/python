@@ -6,3 +6,12 @@ fullstudy/data/*_identifiable*
 # Synthetic fixture must never be copied in and left as real data
 fullstudy/data/raw/addendum_raw.json
 fullstudy/data/raw/qual/
+
+# Individual-level records. De-identified but not anonymous: 76% of respondents
+# are unique on market, age, sex, education and marital status together, and
+# every respondent reporting a disability is unique on market, age and sex.
+# They stay out of version control. Regenerate them with R/01_clean.R.
+fullstudy/data/respondents_clean.csv
+fullstudy/data/children_clean.csv
+fullstudy/data/dce_long.csv
+fullstudy/data/clean.rds
