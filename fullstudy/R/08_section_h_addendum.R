@@ -14,6 +14,7 @@
 
 suppressPackageStartupMessages({ library(officer); library(flextable); library(jsonlite) })
 source("R/00_labels.R")
+source("R/00_docx.R")
 num <- function(x) suppressWarnings(as.numeric(x))
 
 d <- read.csv("data/respondents_clean.csv", stringsAsFactors = FALSE, colClasses = "character")
@@ -61,7 +62,7 @@ tbl <- function(df, caption, widths = NULL) {
   ft <- font(ft, fontname = "Times New Roman", part = "all")
   ft <- bold(ft, part = "header"); ft <- padding(ft, padding = 3, part = "all")
   ft <- valign(ft, valign = "top", part = "all")
-  ft <- autofit(ft)
+  ft <- set_table_properties(ft, layout = "autofit", width = 1)
   if (!is.null(widths)) ft <- width(ft, width = widths)
   ft
 }
@@ -357,4 +358,5 @@ P(paste0(
   "centrally fund it, does not need this addendum to stand."))
 
 print(doc, target = "out/Addendum_Section_H_Purposive_Sample.docx")
+strip_heading_numbering("out/Addendum_Section_H_Purposive_Sample.docx")
 cat("Written: out/Addendum_Section_H_Purposive_Sample.docx\n")

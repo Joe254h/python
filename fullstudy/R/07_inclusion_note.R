@@ -10,6 +10,7 @@
 
 suppressPackageStartupMessages({ library(officer); library(flextable) })
 source("R/00_labels.R")
+source("R/00_docx.R")
 num <- function(x) suppressWarnings(as.numeric(x))
 
 d <- read.csv("data/respondents_clean.csv", stringsAsFactors = FALSE, colClasses = "character")
@@ -45,7 +46,9 @@ tbl <- function(df, caption) {
   ft <- fontsize(ft, size = 9, part = "all")
   ft <- font(ft, fontname = "Times New Roman", part = "all")
   ft <- bold(ft, part = "header"); ft <- padding(ft, padding = 3, part = "all")
-  autofit(ft)
+  # width = 1 fits the table to the text width, so a long cell wraps rather
+  # than widening the table past the page margin.
+  set_table_properties(ft, layout = "autofit", width = 1)
 }
 doc <- read_docx()
 P  <- function(t) doc <<- body_add_par(doc, t, style = "Normal")
@@ -199,4 +202,5 @@ P(paste0("Prepared by the research team. The detailed figures behind this note a
          "findings."))
 
 print(doc, target = "out/Note_on_Objective_iii_Inclusion.docx")
+strip_heading_numbering("out/Note_on_Objective_iii_Inclusion.docx")
 cat("Written: out/Note_on_Objective_iii_Inclusion.docx\n")

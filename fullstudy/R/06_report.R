@@ -13,6 +13,7 @@ suppressPackageStartupMessages({
   library(officer); library(flextable); library(survival); library(MASS)
 })
 source("R/00_labels.R")
+source("R/00_docx.R")
 source("R/00_figures.R")
 
 num <- function(x) suppressWarnings(as.numeric(x))
@@ -50,8 +51,16 @@ tbl <- function(df, caption) {
   ft <- font(ft, fontname = "Times New Roman", part = "all")
   ft <- bold(ft, part = "header"); ft <- padding(ft, padding = 3, part = "all")
   ft <- valign(ft, valign = "top", part = "all")
-  autofit(ft)
+  # width = 1 fits the table to the text width, so a long cell wraps rather
+  # than widening the table past the page margin.
+  set_table_properties(ft, layout = "autofit", width = 1)
 }
+
+# Shares used in more than one section.
+unmet <- share_of(d, "b30_unmet_childcare_need", "^Yes$")
+lostd <- share_of(d, "b27_lost_trading_days", "^Yes$")
+stall <- share_of(k, "c7_primary_care", "^With me at the stall$")
+reg   <- share_of(k, "c7_primary_care", "^Registered daycare")
 
 figno <- 0
 doc <- read_docx()
@@ -76,73 +85,156 @@ suppressPackageStartupMessages(library(png))
 doc <- body_add_par(doc,
   "Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets",
   style = "heading 1")
-doc <- body_add_par(doc, "Findings from the trader survey and discrete choice experiment",
-                    style = "heading 2")
+doc <- body_add_par(doc, "A decision-focused evaluation: final report", style = "heading 2")
 P(paste0("Prepared for the County Government of Uasin Gishu. ",
          format(Sys.Date(), "%d %B %Y"), "."))
 P("")
 
 # ---------------------------------------------------------------------------
-H1("1. Purpose and scope")
+H1("1. Introduction")
+
+H2("1.1 Background")
 P(paste0(
-  "This report sets out what the trader survey and the discrete choice experiment show ",
-  "about demand for childcare in Uasin Gishu County markets, and what the findings mean for ",
-  "the decision facing the County Government on how to run and finance a childcare service ",
-  "at 64-Iconic Market."))
+  "Uasin Gishu County lies in Kenya's North Rift region, with its headquarters in Eldoret ",
+  "city, and is administratively divided into six sub-counties: Ainabkoi, Kapseret, Kesses, ",
+  "Moiben, Soy and Turbo. The county has 49 markets. These include the new 64-Iconic Market ",
+  "in Eldoret's central business district and seven markets developed under the Economic ",
+  "Stimulus Programme across the six sub-counties, at Ainabkoi, Kapseret, Kipkaren River, ",
+  "Matharu, Kesses, Moiben and Moi's Bridge. The Economic Stimulus Programme markets were ",
+  "built with childcare spaces. The markets are spread across urban, peri-urban and rural ",
+  "areas."))
 P(paste0(
-  "Fieldwork ran from 9 September to 1 December 2026 and reached ", fign("n_respondents"),
-  " traders across ", round(fig("n_markets")), " markets. The choice experiment uses the ",
-  fign("n_revised"), " interviews collected on the final instrument. The remaining ",
-  fign("n_pilot"), " ran a pilot design that is not comparable, and section 3.2 explains why."))
+  "Women make up most of the traders in these markets, and many trade with young children ",
+  "beside them. The County Government planned to pilot a childcare service at the new ",
+  "64-Iconic Market before considering a wider roll-out, and needed evidence on what such a ",
+  "service should look like, what traders would use and pay for, and which delivery model ",
+  "would be feasible and sustainable."))
+
+H2("1.2 The decision this study serves")
 P(paste0(
-  "The study was designed to draw on six sources of evidence. One has been collected. ",
-  "Section 7 sets out what exists against what the proposal promised, objective by ",
-  "objective, because the weight the County can put on each conclusion depends on it."))
+  "The study was built around one decision: which childcare service-delivery model the Uasin ",
+  "Gishu County Government should adopt for the planned pilot at 64-Iconic Market, and how ",
+  "that model should be designed, financed and operated so that it is feasible, responsive to ",
+  "traders' needs, inclusive of children with disabilities and parents with disabilities, and ",
+  "sustainable and adaptable for other county markets."))
+P(paste0(
+  "The decision owner is the County Government, particularly the Department of Trade, working ",
+  "with the departments of Education and ECD, Gender and Social Protection, Health, and ",
+  "Finance. Four delivery models were considered throughout: a county-run model, a private ",
+  "operator model, a joint county and private operator model, and a market traders' committee ",
+  "model. These were developed with the County Government and market stakeholders during ",
+  "pre-field consultations."))
+
+H2("1.3 Objectives")
+P("The study set out to:")
+for (o in c(
+  "(i)   assess the feasibility and implementation readiness of alternative childcare modalities, including infrastructure, regulatory requirements and workforce capacity;",
+  "(ii)  examine demand, preferences and willingness to pay for childcare among men and women working in markets, including service attributes and barriers to uptake;",
+  "(iii) examine barriers, accessibility needs and design requirements for inclusive childcare spaces for parents with disabilities and children with disabilities;",
+  "(iv)  identify models that balance trade-offs between feasibility, demand and sustainability, considering cost, quality and scalability."))
+  P(o)
+
+H2("1.4 Scope of this report")
+P(paste0(
+  "This report presents the findings of the trader survey and the discrete choice experiment, ",
+  "which were completed between 9 September and 1 December 2026. The study was designed to ",
+  "draw on six sources of evidence. One was collected. Section 7 sets out what exists against ",
+  "what was planned, objective by objective, because the weight the County can place on each ",
+  "conclusion depends on it."))
 
 # ---------------------------------------------------------------------------
-H1("2. Headline findings")
-unmet <- share_of(d, "b30_unmet_childcare_need", "^Yes$")
-lostd <- share_of(d, "b27_lost_trading_days", "^Yes$")
-stall <- share_of(k, "c7_primary_care", "^With me at the stall$")
-reg   <- share_of(k, "c7_primary_care", "^Registered daycare")
-P(paste0(
-  "Traders already manage childcare, at the stall. ", pct(stall),
-  " of the children listed spend the trading day beside their parent's stall and ", pct(reg),
-  " are in a registered daycare or ECD centre. The County is replacing an arrangement that ",
-  "traders already use rather than creating demand for a new service."))
-P(paste0(
-  "Childcare costs traders money now. ", p0(unmet), " needed childcare in the last month and ",
-  "had none available. ", p0(lostd), " lost trading days because of it, a median of ",
-  round(fig("median_days_lost")), " days in the month, and those who lost income put the loss ",
-  "at a median of ", kes(fig("median_income_lost")), ". A fee of KES 100 per child per day ",
-  "over 22 trading days costs ", kes(2200), ". The service pays for itself at every fee tested."))
-P(paste0(
-  "The fee ceiling is about KES 100 per child per day. Three separate measures agree: the ",
-  "payment card, where definite uptake falls from ", p0(fig("definite_uptake_100") / 100),
-  " at KES 100 to ", p0(fig("definite_uptake_130") / 100), " at KES 130; the open question on ",
-  "the maximum a trader would pay, with a median of ", kes(fig("median_stated_max")),
-  "; and the choice experiment, which values the whole service at ",
-  kes(fig("wtp_whole_service")), " per day against having none."))
-P(paste0(
-  "Traders pay most for trained caregivers, meals and a long opening day. They prefer the ",
-  "County to run the service. They place no monetary value on physical accessibility or ",
-  "disability-trained staff, while supporting inclusion as a standard the County should set."))
-P(paste0(
-  "What the survey cannot say is what the service costs to run, whether any site can be ",
-  "brought up to standard, or what caregivers of children with disabilities need. Those rest ",
-  "on fieldwork that has not taken place."))
+H1("2. Methodology")
 
-# ---------------------------------------------------------------------------
-H1("3. Data and methods")
-H2("3.1 Source")
+H2("2.1 Study design")
 P(paste0(
-  "Data were collected on KoboToolbox and exported through the platform's API. The export ",
-  "holds ", fign("n_respondents"), " submissions against 247 questions in Sections A to K. ",
-  "Cleaning and analysis were done in R 4.3.3. Every figure in this report is generated from ",
-  "the fitted models when the report is built, so none is typed in by hand."))
+  "The study used a Decision-Focused Evaluation design. Rather than beginning from a research ",
+  "question and reporting outwards, it began from the decision above and worked backwards to ",
+  "the evidence that decision required. A mixed-methods approach was planned, combining a ",
+  "trader survey with a discrete choice experiment, key informant interviews, focus group ",
+  "discussions, a facility assessment, a costing exercise and a policy document review."))
 
-H2("3.2 Cleaning")
-P("Six issues in the raw export affect the results and were corrected before analysis.")
+H2("2.2 Study area")
+P(paste0(
+  "Eight markets were purposively selected: four urban (Main Municipal, Kahoya, Kimumu-Bahati ",
+  "and West), two rural (Cheptiret and Kesses) and two peri-urban (Kapseret and Marura), ",
+  "together with a trading area near the former Eldoret retail market, which was demolished to ",
+  "make way for the 64-Iconic Market. The selection was designed to capture variation in market ",
+  "characteristics, trading patterns, trader diversity and childcare infrastructure, and to ",
+  "include traders relocated to Kahoya and Kimumu-Bahati during the construction."))
+P(paste0(
+  "Kapseret and Kesses are Economic Stimulus Programme markets with existing childcare spaces. ",
+  "Including markets with and without such spaces allowed needs and preferences to be compared ",
+  "across contexts, and informs whether the model the County selects could be replicated or ",
+  "adapted elsewhere."))
+P(paste0(
+  "In the event, fieldwork reached ", round(fig("n_markets")), " markets. Five were not among ",
+  "the eight planned: Langas, Annex/Rehema, Kapsoya, Kipkaren and Gikomba, totalling 28 ",
+  "traders. These are reported as collected rather than folded into the planned markets."))
+
+H2("2.3 Target population and sampling")
+P(paste0(
+  "The target population was women and men trading in the selected markets who had day-to-day ",
+  "care of a child aged 0 to 3, or a child aged 0 to 8 with a disability. A census approach ",
+  "was planned: enumerators were to visit every stall, screen for eligibility, and interview ",
+  "all those eligible, giving an expected 300 traders."))
+P(paste0(
+  fign("n_respondents"), " interviews were achieved, above that expectation. The screening ",
+  "phase was not recorded, however, so the number of stalls visited and the number found ",
+  "ineligible are not known. Section 7 explains what this means for interpreting the figures."))
+P(paste0(
+  "For the discrete choice experiment, sampling adequacy was assessed against the rule proposed ",
+  "by Johnson and Orme (2003), N >= 500c / (t x a), where c is the largest number of levels in ",
+  "any attribute (4), t is the number of choice sets each respondent completed (6) and a is the ",
+  "number of alternatives per set excluding the opt-out (2). This gives a minimum of ",
+  round(fig("johnson_orme_min")), " completed responses. The achieved ",
+  fign("dce_respondents"), " on the final instrument is comfortably above it."))
+
+H2("2.4 Data collection instruments")
+P(paste0(
+  "Quantitative data were collected using a structured questionnaire with a discrete choice ",
+  "experiment component, administered by trained enumerators on KoboToolbox. The questionnaire ",
+  "ran to 247 questions across Sections A to K and covered trader characteristics, business ",
+  "activities, household and caregiving circumstances, childcare arrangements, ",
+  "childcare-related constraints, social norms, wellbeing and business participation."))
+P(paste0(
+  "Enumerators explained the purpose of the study and read the consent statement to each ",
+  "participant. Those who consented signed a consent form before the interview began. ",
+  "Interviewer administration allowed participants to seek clarification, which mattered ",
+  "particularly for the choice tasks."))
+
+H2("2.5 The discrete choice experiment")
+P(paste0(
+  "Seven attributes were included: cost per child per day, location, opening hours, caregiver ",
+  "ratio and training, food, who runs the service, and disability inclusion. Attributes and ",
+  "levels were developed in four stages following good-practice guidance (Bridges et al., 2011; ",
+  "Coast et al., 2012; Mangham et al., 2009), beginning from the decision facing the County, ",
+  "then stakeholder engagement, then selection in consultation with the County, then level ",
+  "setting anchored to realistic local values."))
+P(paste0(
+  "The design comprised 18 choice sets in three blocks of six. Each respondent was randomly ",
+  "assigned one block and completed six tasks. Each task presented two hypothetical services, ",
+  "labelled A and B, and an opt-out reading 'Neither, I would keep my current arrangement'."))
+P(paste0(
+  "The design was generated with a purpose-written routine in base R implementing the ",
+  "coordinate-exchange algorithm (Meyer and Nachtsheim, 1995), minimising the D-error of the ",
+  "multinomial logit information matrix under zero priors. It verified as exactly level-balanced ",
+  "on all seven attributes, with no card repeating a level across its two alternatives."))
+P(paste0(
+  "A pilot of 23 interviews ran from 9 to 14 September on a 12-card, two-block version. The ",
+  "pilot showed a position effect: the cheaper alternative appeared first on 9 of 12 cards, ",
+  "leaving price and position largely collinear, and the cost coefficient reversed sign once ",
+  "position was controlled. The revised design randomised which alternative was read first ",
+  "while holding the A and B labels fixed, so position became estimable separately from price."))
+P(paste0(
+  "A cheap-talk script was read immediately before the choice tasks, explaining that the ",
+  "options were hypothetical and asking respondents to choose as their actual circumstances ",
+  "would allow. This is a standard device for reducing hypothetical bias (Cummings and Taylor, ",
+  "1999)."))
+
+H2("2.6 Data management and quality assurance")
+P(paste0(
+  "Data were exported from KoboToolbox through the platform's API and cleaned in R 4.3.3. Six ",
+  "issues in the raw export affected the results and were corrected before analysis."))
 TB(data.frame(
   Issue = c("Refusal codes recorded as numbers", "Don't-know treated as a scale point",
             "Two instrument versions in one file", "Market name collected as free text",
@@ -153,40 +245,65 @@ TB(data.frame(
            round(fig("n_gross_sales_refused")), " cases on gross sales alone."),
     paste0("WHO-5 coded 9 for 'declined' and the norms battery coded 5 for 'don't know'. ",
            "Scored as scale points these inflate wellbeing and reverse attitudes wrongly."),
-    paste0(fign("n_pilot"), " interviews used the pilot instrument with a 12-card, two-block ",
-           "design and no order randomisation. They are excluded from the choice model. Six ",
-           "Section E variables renamed between versions were matched up."),
+    paste0(fign("n_pilot"), " interviews used the pilot instrument. They were excluded from ",
+           "the choice model. Six Section E variables renamed between versions were matched up."),
     paste0(round(fig("n_market_strings")), " spellings for about nine markets. One record ",
            "confirms that 64-Iconic and Champions Retail are the same site."),
     paste0(round(fig("n_enum_strings")), " strings for ", round(fig("n_enumerators")),
-           " enumerators, which defeats the inter-enumerator checks section 3.6 requires."),
+           " enumerators, which defeats the inter-enumerator checks the protocol required."),
     "The form computed no score for 15 respondents who answered every item."),
-  check.names = FALSE), "Table 3.1. Cleaning decisions that affect the results")
-
-H2("3.3 Analytical methods")
+  check.names = FALSE), "Table 2.1. Cleaning decisions that affected the results")
 P(paste0(
-  "Choice data were analysed by conditional logit with standard errors clustered by ",
-  "respondent, since each respondent contributes six correlated choices. All seven attributes ",
-  "are dummy-coded against their least attractive level, so a positive coefficient means ",
-  "traders preferred that level over the worst option. The fee enters linearly in shillings ",
-  "per child per day, which makes willingness to pay a ratio of coefficients. An ",
-  "alternative-specific constant captures the opt-out. Confidence intervals on willingness to ",
-  "pay come from the Krinsky and Robb parametric bootstrap with 10,000 draws, because the ",
-  "ratio of two estimates is not normally distributed."))
+  "Respondent names, telephone numbers, stall GPS coordinates, device identifiers, free-text ",
+  "enumerator observations and the platform's own record keys were removed from the analysis ",
+  "files. Range, logic, duplicate and completeness checks were run across the dataset and are ",
+  "documented in the data quality report."))
+
+H2("2.7 Analytical methods")
+P(paste0(
+  "Descriptive statistics summarised trader characteristics, childcare arrangements, unmet ",
+  "need, barriers and preferences, disaggregated by market and sex where cell sizes allowed."))
+P(paste0(
+  "Choice data were analysed by conditional logit (McFadden, 1974), with standard errors ",
+  "clustered by respondent because each contributed six correlated choices. This follows ISPOR ",
+  "guidance on analysing discrete choice experiments (Hauber et al., 2016). All seven ",
+  "attributes were dummy-coded against their least attractive level, so a positive coefficient ",
+  "means respondents preferred that level over the worst option. Cost entered linearly in ",
+  "shillings per child per day, which makes willingness to pay a ratio of coefficients. An ",
+  "alternative-specific constant captured the opt-out."))
 P(paste0(
   "The model fits ", fign("dce_observations"), " choice observations from ", fign("dce_tasks"),
   " tasks and ", fign("dce_respondents"), " respondents. The likelihood ratio against a ",
-  "constant-only model is ", round(fig("lr_chisq")), " on 12 degrees of freedom, and ",
-  "McFadden's pseudo R-squared is ", sprintf("%.2f", fig("mcfadden_r2")), "."))
+  "constant-only model was ", round(fig("lr_chisq")), " on 12 degrees of freedom, and ",
+  "McFadden's pseudo R-squared was ", sprintf("%.2f", fig("mcfadden_r2")), "."))
 P(paste0(
-  "The design was rebuilt from the card text held in the deployed form rather than from the ",
-  "design file, so what is estimated is what respondents saw on the tablet. It verifies as ",
-  "exactly level-balanced on all seven attributes."))
+  "Confidence intervals on willingness to pay were obtained by the Krinsky and Robb (1986) ",
+  "parametric bootstrap with 10,000 draws, because the ratio of two estimates is not normally ",
+  "distributed. Option-label, display-order and block effects were tested, as were the ",
+  "functional form of cost and the independence of irrelevant alternatives. Preference ",
+  "heterogeneity was tested across prespecified subgroups with a Holm (1979) correction for ",
+  "multiple testing."))
+P(paste0(
+  "The payment card was analysed separately from the choice experiment, keeping definite and ",
+  "possible uptake apart. Internal consistency of the multi-item batteries was assessed with ",
+  "Cronbach's alpha (1951), and construct validity by testing whether stated importance ",
+  "predicted revealed choice."))
+P(paste0(
+  "The design was reconstructed from the card text held in the deployed form rather than from ",
+  "the design file, so that what was estimated is what respondents saw on the tablet."))
 
-# ---------------------------------------------------------------------------
-H1("4. Findings")
+H2("2.8 Ethical considerations")
+P(paste0(
+  "The study followed established ethical research principles and applicable Kenyan law. ",
+  "Informed consent was sought and recorded from every participant before interview. ",
+  "Participation was voluntary and participants could stop at any point. Identifying ",
+  "information was removed from the analysis files, which are held separately from the raw ",
+  "export. Health and disability information was treated as special-category personal data ",
+  "under the Data Protection Act 2019."))
 
-H2("4.1 Who was interviewed")
+H1("3. Results")
+
+H2("3.1 Who was interviewed")
 P(paste0(
   "Respondents are ", pct(share_of(d, "b2_sex", "^Female$")), " women, median age ",
   round(fig("median_age")), ", with a median of ", round(fig("median_years_selling")),
@@ -199,13 +316,13 @@ P(paste0(
 mk <- sort(table(d$market), decreasing = TRUE)
 TB(data.frame(Market = names(mk), Traders = as.integer(mk),
               `Per cent` = sprintf("%.1f", 100 * as.integer(mk) / nrow(d)),
-              check.names = FALSE), "Table 4.1. Traders interviewed by market")
+              check.names = FALSE), "Table 3.1. Traders interviewed by market")
 P(paste0(
   "Fieldwork reached five markets the proposal did not name: Langas, Annex/Rehema, Kapsoya, ",
   "Kipkaren and Gikomba, totalling 28 traders. They are reported as collected. The County ",
   "should confirm the census denominator for these before prevalence figures are quoted."))
 
-H2("4.2 Current care arrangements")
+H2("3.2 Current care arrangements")
 addfig("fig4_care.png",
     paste0("Who cares for the child during the trading day. ", fign("n_children"),
            " children recorded by ", fign("n_respondents"), " traders."))
@@ -223,7 +340,7 @@ P(paste0(
   "that is clean, has running water and separates sick children addresses the barrier traders ",
   "name first, and no fee reduction substitutes for it."))
 
-H2("4.3 What childcare already costs traders")
+H2("3.3 What childcare already cost traders")
 addfig("fig6_business_case.png",
     paste0("The monthly fee at each level tested, against the income traders already lose to ",
            "childcare. Median among those who lost any."))
@@ -233,7 +350,7 @@ P(paste0(
   "It rests on a different question from willingness to pay, so the two corroborate each ",
   "other rather than repeating."))
 
-H2("4.4 What traders will pay for")
+H2("3.4 What traders would pay for")
 P(paste0(
   "The fee coefficient is ", sprintf("%.5f", b_cost), " with a standard error of ",
   sprintf("%.5f", cf["cost", "robust se"]), ", giving z = ", sprintf("%.1f", cf["cost", "z"]),
@@ -247,7 +364,7 @@ TB(do.call(rbind, lapply(rows, function(nm) {
              `Willingness to pay, KES/day` = f0(w[1]),
              `95% interval` = paste(f0(w[2]), "to", f0(w[3])),
              check.names = FALSE, stringsAsFactors = FALSE)
-})), "Table 4.2. What each service feature is worth, against the least attractive level")
+})), "Table 3.2. What each service feature is worth, against the least attractive level")
 addfig("fig1_wtp.png",
     paste0("Willingness to pay by feature. Grey marks a feature whose interval spans zero, ",
            "meaning traders did not trade money for it either way."))
@@ -258,7 +375,7 @@ P(paste0(
   kes(wtp("f_hours06:00-19:00")[1]), ". Being a five-minute walk away is worth ",
   kes(wtp("f_location5-min walk")[1]), ", slightly more than being inside the market."))
 
-H2("4.5 How demand responds to the fee")
+H2("3.5 How demand responded to the fee")
 addfig("fig2_demand.png",
     "Share of traders who would use the service at each fee, with definite and possible uptake kept apart.")
 PR <- c(20, 30, 50, 70, 100, 130, 150, 200, 250)
@@ -266,7 +383,7 @@ Mx <- sapply(paste0("g1_kes_", PR), function(v) num(d[[v]]))
 TB(data.frame(`Fee per child per day` = paste0("KES ", PR),
               `Would definitely use` = sprintf("%.1f", 100 * colMeans(Mx == 1, na.rm = TRUE)),
               `Definitely or might use` = sprintf("%.1f", 100 * colMeans(Mx <= 2, na.rm = TRUE)),
-              check.names = FALSE), "Table 4.3. Uptake at each fee level, per cent of traders")
+              check.names = FALSE), "Table 3.3. Uptake at each fee level, per cent of traders")
 addfig("fig3_revenue.png",
     "Monthly revenue per 100 eligible traders at each fee, using definite uptake over 26 trading days.")
 P(paste0(
@@ -286,7 +403,7 @@ P(paste0(
   kes(fig("median_surcharge")), " per day. This is the only financing route in the survey ",
   "that does not depend on the parent fee."))
 
-H2("4.6 Governance")
+H2("3.6 Governance")
 addfig("fig7_governance.png",
     "How far the fee would have to fall before traders accept each operator, against county management.")
 P(paste0(
@@ -301,7 +418,7 @@ P(paste0(
   "route has to be named and visible: accountability is the third most important feature ",
   "traders rate."))
 
-H2("4.7 Inclusion and accessibility")
+H2("3.7 Inclusion and accessibility")
 P(paste0(
   "Neither accessibility level affects choices. The joint test that both are zero gives ",
   "chi-square ", sprintf("%.2f", 2 * (m1$loglik[2] - M$m_noinc$loglik[2])),
@@ -321,7 +438,7 @@ P(paste0(
   " would require it of county-run spaces only, and ", p0(fig("pct_mandate_no") / 100),
   " say none should be required to."))
 
-H2("4.8 Wellbeing")
+H2("3.8 Wellbeing")
 P(paste0(
   "WHO-5 scores a mean of ", sprintf("%.1f", fig("mean_who5")), " on the 0 to 100 scale, and ",
   p0(fig("pct_who5_low") / 100), " of respondents score at or below 50, the screening ",
@@ -329,7 +446,7 @@ P(paste0(
   "lower than those who do not (p = 0.016). The gap is small and this is cross-sectional, so ",
   "it shows an association and not that childcare strain causes low mood."))
 
-H2("4.9 Differences between groups")
+H2("3.9 Differences between groups")
 P(paste0(
   "Preferences were tested for differences by sex, market type, earnings, caregiving ",
   "circumstances, unmet need and wellbeing. After correcting for testing seven subgroups, ",
@@ -348,7 +465,7 @@ P(paste0(
   pct(share_of(d[d$sex == "Male", ], "b30_unmet_childcare_need", "^Yes$")), " of men. Women ",
   "and men want the same service; women are paying more for its absence."))
 
-H2("4.10 Quality of the measures")
+H2("3.10 Quality of the measures")
 addfig("fig8_importance.png",
     "Share rating each service feature very important or essential. Ratings cluster at the top.")
 TB(data.frame(
@@ -366,14 +483,14 @@ TB(data.frame(
     paste0("Twelve separate requirements, not one construct, and its ratings do not predict ",
            "actual choices. The choice experiment carries the preference evidence."),
     "Two differently worded questions agree, and the choice experiment reaches the same region."),
-  check.names = FALSE), "Table 4.4. Reliability and validity of the measurement scales")
+  check.names = FALSE), "Table 3.4. Reliability and validity of the measurement scales")
 
 # ---------------------------------------------------------------------------
-H1("5. Discussion")
+H1("4. Discussion")
 P(paste0(
   "The survey settles the demand question and leaves the supply question open. That shape ",
   "matters for how the County reads what follows."))
-H2("5.1 Demand is established, and it is already being met badly")
+H2("4.1 Demand was established, and is already being met badly")
 P(paste0(
   "The most consequential finding is not the willingness-to-pay figure. It is that ", pct(stall),
   " of children aged 0 to 3 spend the trading day at a market stall, and that in three months ",
@@ -386,7 +503,7 @@ P(paste0(
   " a month. Against that, every fee tested is cheap. The barrier to uptake is unlikely to be ",
   "price alone."))
 
-H2("5.2 What traders will pay for is what costs money")
+H2("4.2 What traders valued most is what costs most to provide")
 P(paste0(
   "The three features traders value most are trained caregivers at one per five children, ",
   "meals, and a thirteen-hour day. Those are also the three largest recurrent costs in any ",
@@ -399,7 +516,7 @@ P(paste0(
   "whether those two things meet. That gap is the single most important piece of outstanding ",
   "work, because it determines whether the service needs a subsidy and how large."))
 
-H2("5.3 Accessibility: a null result that is not an argument against inclusion")
+H2("4.3 Accessibility: a null result that is not an argument against inclusion")
 P(paste0(
   "Traders placed no monetary value on physical accessibility or disability-trained staff, ",
   "and the interval is narrow enough to say that with confidence. Read carelessly this looks ",
@@ -424,7 +541,7 @@ P(paste0(
   "than priced into the parent fee. That conclusion follows from the full sample and does not ",
   "depend on the small sub-samples."))
 
-H2("5.4 Why the governance result is firmer than it looks")
+H2("4.4 Why the governance result is firmer than it looks")
 P(paste0(
   "Traders discount a private operator by ", kes(wtp("f_operatorPrivate operator")[1]),
   " per day and a traders' committee by ", kes(wtp("f_operatorTraders' committee")[1]),
@@ -437,7 +554,7 @@ P(paste0(
   "separate from whether traders want it to. A model can be both wanted and undeliverable, or ",
   "both deliverable and unwanted, and the County needs both readings before it chooses."))
 
-H2("5.5 The gender finding")
+H2("4.5 The gender finding")
 P(paste0(
   "Women and men want the same service. The difference is who bears the cost of there not ",
   "being one: ", pct(share_of(d[d$sex == "Female", ], "b27_lost_trading_days", "^Yes$")),
@@ -448,7 +565,7 @@ P(paste0(
   "are currently absorbing and men largely are not."))
 
 # ---------------------------------------------------------------------------
-H1("6. What this means for the decision")
+H1("5. What this means for the decision")
 TB(data.frame(
   `Decision criterion` = c("Trader demand and acceptability", "Affordability", "Management model",
                            "Opening hours", "Staffing", "Inclusion", "Financing"),
@@ -473,10 +590,10 @@ TB(data.frame(
     "Trained staff are the best return on spend. Do not economise here first.",
     "Mandate and fund accessibility centrally rather than pricing it into the fee.",
     "The parent fee alone will not cover quality. The surcharge is the realistic gap-filler."),
-  check.names = FALSE), "Table 6.1. Survey evidence against the decision criteria")
+  check.names = FALSE), "Table 5.1. Survey evidence against the decision criteria")
 
 # ---------------------------------------------------------------------------
-H1("7. How much of the promised evidence exists")
+H1("6. The evidence base: what was collected")
 P(paste0(
   "The proposal set out six sources of evidence. One has been collected. The table and figure ",
   "below score each objective against the outputs Table 1.1 of the proposal promised for it, ",
@@ -489,7 +606,7 @@ addfig("fig9_coverage.png",
 cvs <- CV$summary
 TB(data.frame(Objective = cvs$objective, Coverage = paste0(cvs$pct, "%"),
               Components = cvs$components, check.names = FALSE),
-   paste0("Table 7.1. Objective coverage. Study as a whole: ", CV$overall, "%."))
+   paste0("Table 6.1. Objective coverage. Study as a whole: ", CV$overall, "%."))
 P(paste0(
   "Objective (ii) is well served. Objective (i) has almost nothing: the readiness profile, ",
   "the regulatory review and the workforce assessment all depend on the facility audit and ",
@@ -500,7 +617,7 @@ P(paste0(
   "complete and is reported above. The gap is fieldwork."))
 
 # ---------------------------------------------------------------------------
-H1("8. Limitations")
+H1("7. Limitations")
 TB(data.frame(
   Limitation = c("No census denominator", "Disability sub-samples",
                  "Stated rather than revealed preference", "Recalled income loss",
@@ -521,10 +638,10 @@ TB(data.frame(
     paste0(fign("n_pilot"), " interviews used an incomparable design. The model uses ",
            fign("dce_respondents"), ", above the ", round(fig("johnson_orme_min")), " required."),
     "No costing data exists, so no statement about subsidy or sustainability can be made."),
-  check.names = FALSE), "Table 8.1. Limitations")
+  check.names = FALSE), "Table 7.1. Limitations")
 
 # ---------------------------------------------------------------------------
-H1("9. Conclusion")
+H1("8. Conclusions")
 P(paste0(
   "There is a clear case for a childcare service at 64-Iconic Market, and the survey ",
   "establishes what it must look like to be used. It has to be close to the stalls, open from ",
@@ -548,8 +665,8 @@ P(paste0(
   "choose a delivery model or commit a budget until the remaining fieldwork is done."))
 
 # ---------------------------------------------------------------------------
-H1("10. Recommendations")
-H2("10.1 For the service design")
+H1("9. Recommendations")
+H2("9.1 For the service design")
 for (i in seq_along(r1 <- c(
   paste0("Set the parent fee at or below KES 100 per child per day, collected daily, in cash ",
          "and by M-Pesa. Above KES 100 demand falls faster than revenue rises."),
@@ -564,7 +681,7 @@ for (i in seq_along(r1 <- c(
          "and a way of separating sick children."))))
   P(paste0(i, ". ", r1[i]))
 
-H2("10.2 For governance and financing")
+H2("9.2 For governance and financing")
 for (i in seq_along(r2 <- c(
   paste0("Keep the County as the accountable body, with a named and visible complaints route. ",
          "If an operator is contracted, use the joint County and operator arrangement, which ",
@@ -578,7 +695,7 @@ for (i in seq_along(r2 <- c(
          "does not depend on the parent fee."))))
   P(paste0(i, ". ", r2[i]))
 
-H2("10.3 To complete the evidence base")
+H2("9.3 To complete the evidence base")
 for (i in seq_along(r3 <- c(
   paste0("Carry out the facility assessment at all nine sites first. It is structured, needs ",
          "no transcription, and answers the feasibility objective the survey cannot."),
@@ -597,6 +714,57 @@ for (i in seq_along(r3 <- c(
   P(paste0(i, ". ", r3[i]))
 
 # ---------------------------------------------------------------------------
+H1("References")
+P(paste0(
+  "Sources for the methods used in this report. Volume and page details should be checked ",
+  "against the originals before publication, and the citation style set to the County's own."))
+
+H2("Choice experiment design and analysis")
+for (r in c(
+  "Bridges, J. F. P., Hauber, A. B., Marshall, D., Lloyd, A., Prosser, L. A., Regier, D. A., Johnson, F. R. and Mauskopf, J. (2011) Conjoint analysis applications in health: a checklist. A report of the ISPOR Good Research Practices for Conjoint Analysis Task Force. Value in Health, 14(4), 403-413.",
+  "Coast, J., Al-Janabi, H., Sutton, E. J., Horrocks, S. A., Vosper, A. J., Swancutt, D. R. and Flynn, T. N. (2012) Using qualitative methods for attribute development for discrete choice experiments: issues and recommendations. Health Economics, 21(6), 730-741.",
+  "Hauber, A. B., Gonzalez, J. M., Groothuis-Oudshoorn, C. G. M., Prior, T., Marshall, D. A., Cunningham, C., IJzerman, M. J. and Bridges, J. F. P. (2016) Statistical methods for the analysis of discrete choice experiments: a report of the ISPOR Conjoint Analysis Good Research Practices Task Force. Value in Health, 19(4), 300-315.",
+  "Hausman, J. and McFadden, D. (1984) Specification tests for the multinomial logit model. Econometrica, 52(5), 1219-1240.",
+  "Johnson, R. and Orme, B. (2003) Getting the most from CBC. Sawtooth Software Research Paper Series.",
+  "Krinsky, I. and Robb, A. L. (1986) On approximating the statistical properties of elasticities. Review of Economics and Statistics, 68(4), 715-719.",
+  "Mangham, L. J., Hanson, K. and McPake, B. (2009) How to do (or not to do) ... Designing a discrete choice experiment for application in a low-income country. Health Policy and Planning, 24(2), 151-158.",
+  "McFadden, D. (1974) Conditional logit analysis of qualitative choice behavior. In Zarembka, P. (ed.) Frontiers in Econometrics. New York: Academic Press, 105-142.",
+  "Meyer, R. K. and Nachtsheim, C. J. (1995) The coordinate-exchange algorithm for constructing exact optimal experimental designs. Technometrics, 37(1), 60-69.",
+  "Orme, B. (2010) Getting Started with Conjoint Analysis: Strategies for Product Design and Pricing Research. 2nd edition. Madison: Research Publishers."))
+  P(r)
+
+H2("Measurement and hypothetical bias")
+for (r in c(
+  "Cronbach, L. J. (1951) Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297-334.",
+  "Cummings, R. G. and Taylor, L. O. (1999) Unbiased value estimates for environmental goods: a cheap talk design for the contingent valuation method. American Economic Review, 89(3), 649-665.",
+  "Holm, S. (1979) A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70.",
+  "Topp, C. W., Ostergaard, S. D., Sondergaard, S. and Bech, P. (2015) The WHO-5 Well-Being Index: a systematic review of the literature. Psychotherapy and Psychosomatics, 84(3), 167-176.",
+  "Washington Group on Disability Statistics (2020) The Washington Group Short Set on Functioning: question specifications. Washington Group on Disability Statistics.",
+  "World Health Organization, Regional Office for Europe (1998) Wellbeing Measures in Primary Health Care: the DepCare Project. Copenhagen: WHO Regional Office for Europe."))
+  P(r)
+
+H2("Policy and legal framework")
+for (r in c(
+  "County Government of Uasin Gishu (2023) County Integrated Development Plan 2023-2027. Eldoret: County Government of Uasin Gishu.",
+  "Republic of Kenya (2003) Persons with Disabilities Act, No. 14 of 2003. Nairobi: Government Printer.",
+  "Republic of Kenya (2019) Data Protection Act, No. 24 of 2019. Nairobi: Government Printer."))
+  P(r)
+
+H2("Software")
+P(paste0("Analysis was carried out in R ", paste0(R.version$major, ".", R.version$minor), ". ",
+         "Package versions for the run that produced this report are recorded in ",
+         "out/environment.txt."))
+for (r in c(
+  "R Core Team (2024) R: A Language and Environment for Statistical Computing. Vienna: R Foundation for Statistical Computing.",
+  "Gohel, D. and Skintzos, P. (2024) flextable: Functions for Tabular Reporting. R package.",
+  "Gohel, D. (2024) officer: Manipulation of Microsoft Word and PowerPoint Documents. R package.",
+  "Revelle, W. (2024) psych: Procedures for Psychological, Psychometric, and Personality Research. Evanston: Northwestern University.",
+  "Therneau, T. M. (2024) survival: A Package for Survival Analysis in R. R package.",
+  "Venables, W. N. and Ripley, B. D. (2002) Modern Applied Statistics with S. 4th edition. New York: Springer. [MASS]",
+  "Zeileis, A. (2004) Econometric computing with HC and HAC covariance matrix estimators. Journal of Statistical Software, 11(10), 1-17. [sandwich]"))
+  P(r)
+
+# ---------------------------------------------------------------------------
 H1("Annex A. Full model output")
 TB(data.frame(Term = nice(rownames(cf)), Coefficient = sprintf("%+.4f", cf[, "coef"]),
               `Robust SE` = sprintf("%.4f", cf[, "robust se"]), z = sprintf("%.2f", cf[, "z"]),
@@ -611,4 +779,5 @@ P(paste0(
   "coefficient by as much as one standard error."))
 
 print(doc, target = "out/Childcare_Study_Findings_Report.docx")
+strip_heading_numbering("out/Childcare_Study_Findings_Report.docx")
 cat("Written: out/Childcare_Study_Findings_Report.docx\n")
