@@ -58,6 +58,20 @@ FIG <- local({
   # --- sample ---
   add("n_respondents",      nrow(d),                      "count",   "respondents_clean.csv")
   add("n_children",         nrow(k),                      "count",   "children_clean.csv")
+
+  # Child harm in the three months before interview. The report and the deck
+  # quoted these as literals, which kept them outside the alignment check; a
+  # wrong proportion ("a fifth" for 153 of 351) survived there unnoticed.
+  # Columns are read as character, so coerce before testing.
+  for (.nm in names(.harm <- c(illness  = "c11a_times_illness",
+                               wandered = "c11a_times_wandered",
+                               injury   = "c11a_times_injury",
+                               missing  = "c11a_times_missing"))) {
+    .x <- suppressWarnings(as.numeric(k[[.harm[[.nm]]]]))
+    .c <- sum(!is.na(.x) & .x > 0)
+    add(paste0("n_child_", .nm),   .c,                 "count", "C11a child roster")
+    add(paste0("pct_child_", .nm), 100 * .c / nrow(k), "pct",   "C11a child roster")
+  }
   add("n_revised",          sum(d$instrument == "Revised"), "count", "instrument split")
   add("n_pilot",            sum(d$instrument == "Pilot"),  "count",  "instrument split")
   add("n_markets",          length(unique(na.omit(d$market))), "count", "canonical markets")

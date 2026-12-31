@@ -51,6 +51,14 @@ def whole(k):      return f"{round(FIG[k]):,}"
 # them to zero decimals where the reports print one, and 83% and 83.1% are the
 # same claim. Counts carry 0, because a count that differs by one is wrong.
 CLAIMS = [
+    # Child harm. These were literals in the report and the deck until now, and a
+    # wrong proportion ("a fifth" for 153 of 351, which is 44%) survived there
+    # unnoticed because nothing checked them.
+    ("child illness count",  r"(\d{3}) of the \d{3}\s+children had an illness",            FIG["n_child_illness"], 0),
+    ("child illness share",  r"(\d{2})% of them fell ill",                                 FIG["pct_child_illness"], 0.5),
+    ("child wandered",       r"(\d{1,3}) wandered off",                                    FIG["n_child_wandered"], 0),
+    ("child injured",        r"(\d{1,3}) were injured",                                    FIG["n_child_injury"], 0),
+    ("child missing",        r"(\d{1,3}) went missing",                                    FIG["n_child_missing"], 0),
     ("total sample",       r"reached\s+(\d{3})\s+traders across",                            FIG["n_respondents"], 0),
     ("export size",        r"export holds\s+(\d{3})\s+submissions",                          FIG["n_respondents"], 0),
     ("revised instrument", r"(\d{3})\s+interviews collected on the final instrument",         FIG["n_revised"], 0),

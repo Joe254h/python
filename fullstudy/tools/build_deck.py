@@ -189,8 +189,6 @@ plain(s, M, Inches(6.10), Inches(9.5), Inches(0.7),
       f"Trader survey and discrete choice experiment  \u00b7  "
       f"{n('n_respondents')} traders  \u00b7  {round(F['n_markets'])} markets  \u00b7  "
       "September to December 2026", 12.5, PALE, after=0)
-speaker(s, "Cover. The study is a decision-focused evaluation: it starts from the decision "
-           "the County has to make and works back to the evidence that decision needs.")
 
 # ======================================================================  CONTENTS
 s, y = slide("What this presentation covers", "Contents")
@@ -236,8 +234,6 @@ body(s, y + Inches(1.7),
       "Public-private partnership: responsibilities shared between County and operator",
       "Market traders' committee: the committee employs staff, collects fees and manages the space"],
      leads=["Model 1","Model 2","Model 3","Model 4"], start=18, floor=11)
-speaker(s, "These four models were developed with the County and market stakeholders before "
-           "fieldwork, so they are institutionally plausible rather than theoretical.")
 
 # ======================================================================  3 Objectives
 s, y = slide("The four objectives", "Purpose")
@@ -341,8 +337,9 @@ side_by_side(s, y, "out/figures/fig4_care.png",
     [f"{p1('pct_child_at_stall')} of children aged 0 to 3 spent the trading day beside their "
      "parent's stall.",
      f"{p1('pct_registered_daycare')} were in a registered daycare or ECD centre.",
-     "In the three months before interview, 153 of the 351 children had an illness needing "
-     "treatment, 23 wandered off, 20 were injured and 14 went missing."])
+     f"In the three months before interview, {n('n_child_illness')} of the {n('n_children')} "
+     f"children had an illness needing treatment, {n('n_child_wandered')} wandered off, "
+     f"{n('n_child_injury')} were injured and {n('n_child_missing')} went missing."])
 
 # ======================================================================  9 Barriers
 s, y = slide("Worry about disease came before cost", "Results")
@@ -464,9 +461,9 @@ divider("2", "Discussion", "What the findings mean, and what they do not settle"
 # ====================================================================== 18 Discussion 1
 s, y = slide("Demand was settled. Supply was not.", "Discussion")
 body(s, y + Inches(0.15),
-     [f"{p1('pct_child_at_stall')} of children spent the trading day at a stall, and a fifth of "
-      "them fell ill enough to need treatment there in three months. The arrangement the service "
-      "would replace is visibly failing children.",
+     [f"{p1('pct_child_at_stall')} of children spent the trading day at a stall, and "
+      f"{p0('pct_child_illness')} of them fell ill enough to need treatment there in three "
+      "months. The arrangement the service would replace is visibly failing children.",
       f"Traders were already paying for the absence of childcare, a median "
       f"{kes('median_income_lost')} a month in lost trading. Against that, every fee tested is "
       "cheap. Price is unlikely to be the binding barrier.",
@@ -662,5 +659,297 @@ body(s, Inches(2.3),
       "The instruments exist and the analysis is ready to run."],
      start=23, floor=12.5)
 
+
+# ---------------------------------------------------------------------------
+# Speaker notes
+#
+# One entry per slide, in order. Each says what the slide is for, the single
+# point to land, and the question a county audience is most likely to ask,
+# with its answer. Written to be read before the meeting, not aloud.
+# ---------------------------------------------------------------------------
+NOTES = [
+# 1 cover
+"Open by naming the decision, not the study. The County has to choose how to run and "
+"finance childcare at 64-Iconic. Everything here works backwards from that.\n\n"
+"Say up front that the trader survey is complete and analysed, and that five of the six "
+"planned data sources were not collected. Putting that at the start buys credibility for "
+"everything that follows, and the last four slides deal with it properly.",
+
+# 2 contents
+"Twenty-five to thirty minutes. Flag that section 6 is the one that affects what they can "
+"decide today, so nobody leaves early.\n\n"
+"If time runs short, the sections to protect are 3 (results), 5 (recommendations) and 6 "
+"(evidence base). Methodology can be compressed to the two sentences on sampling.",
+
+# 3 background
+"Purpose is to establish that this is a live operational question, not a research exercise. "
+"The seven ESP markets already have childcare spaces that are not in use, which is worth "
+"pausing on: the County has already paid for infrastructure it is not getting value from.\n\n"
+"Likely question: how were the markets chosen? Eight were purposively selected for variation "
+"in type and existing childcare, plus the 64-Iconic trading area. Fieldwork reached 14 "
+"because enumerators found eligible traders in markets beyond the eight; those 28 are "
+"reported separately rather than folded in.",
+
+# 4 decision
+"Read the question in the box aloud. It is the County's own framing from the proposal.\n\n"
+"The four models were developed with the County and market stakeholders before fieldwork, so "
+"they are institutionally plausible rather than theoretical. Worth saying, because the "
+"governance findings later discount two of them and someone will ask whether the options "
+"were realistic.",
+
+# 5 objectives
+"Keep this brief. The purpose is to let the audience hold the four objectives in mind, "
+"because slide 31 reports coverage against exactly these.\n\n"
+"If asked why objective (ii) dominates the findings: it is the one the trader survey was "
+"designed to answer. The other three depend mostly on sources that were not collected.",
+
+# 6 method
+"The two numbers that matter here are 338 traders and 1,890 choice tasks. Both are "
+"comfortably above what the design requires.\n\n"
+"If challenged on sample size: the Johnson and Orme rule for this design needs 167 completed "
+"responses. We have 315 on the final instrument. The sample is not the weak point in this "
+"study; the missing data sources are.\n\n"
+"If asked why 338 interviews but 315 in the choice model: 23 pilot interviews ran a different "
+"design and are excluded from it. They are still in the descriptive results.",
+
+# 7 DCE design
+"This slide exists to show the method was done properly, because the willingness-to-pay "
+"numbers later carry a lot of weight.\n\n"
+"The pilot story is worth telling in full if there are technical people in the room. On the "
+"first design the cheaper option appeared first on 9 of 12 cards, so price and position were "
+"almost the same variable, and the cost coefficient came out the wrong way round once "
+"position was controlled. We caught it in the pilot, rebuilt the design to randomise reading "
+"order, and the problem went away. That is the pilot doing its job.\n\n"
+"Cheap talk: a short script read before the tasks, reminding people the options were "
+"hypothetical. Standard practice for reducing the tendency to overstate what you would pay.",
+
+# 8 data quality
+"Do not skip this. It is the slide that shows the numbers can be trusted, and it pre-empts "
+"the question of whether anyone checked the data.\n\n"
+"The refusal codes are the sharpest example: -99 and 99 entered as if they were shillings "
+"would have moved every earnings average. Forty-three cases on gross sales alone.\n\n"
+"If asked whether these faults mean the data is unreliable: no. They are ordinary export "
+"faults, all of them detectable and all corrected before analysis. The data quality report "
+"documents each one.",
+
+# 9 divider
+"Section break. Results.",
+
+# 10 sample
+"Context slide. The point to land is that these are not marginal traders: median four years "
+"in the market, 85% own their business, and 83% are the main earner or share that role. "
+"These are people whose trading income supports a household.\n\n"
+"If asked about representativeness: the census screening was not recorded, so we cannot "
+"compute a response rate. These figures describe the 338 traders interviewed, not the trader "
+"population. Say it plainly here rather than being caught by it later.",
+
+# 11 current care
+f"This is the slide that makes the case. {p1('pct_child_at_stall')} of children aged 0 to 3 "
+f"spend the trading day at the stall. {p1('pct_registered_daycare')} are in registered daycare."
+"\n\n"
+f"The harm figures are the ones to read slowly: in three months, {n('n_child_illness')} of "
+f"{n('n_children')} children had an illness needing treatment, that is "
+f"{p0('pct_child_illness')} of them; {n('n_child_wandered')} wandered off, "
+f"{n('n_child_injury')} were injured and {n('n_child_missing')} went missing. The County is "
+"not creating a market here, it is replacing an arrangement that is visibly failing "
+"children.\n\n"
+"Expect someone to ask whether parents would actually use a service. Slides 13 and 16 answer "
+"that from two independent directions.",
+
+# 12 barriers
+"One point: hygiene comes before cost. Traders name worry about disease more often than they "
+"name price.\n\n"
+"The practical implication is that a cheap service with poor sanitation will not be used. "
+"Clean water, sanitation and a way of separating a sick child are not optional extras, they "
+"address the first thing traders raise. No fee reduction substitutes for them.",
+
+# 13 business case
+"The affordability argument, and the strongest card for the subsidy conversation. 67% lost "
+"trading days to childcare, median three days a month, median KES 4,000 of income lost.\n\n"
+"Against that, a KES 100 daily fee for twenty trading days is KES 2,000. The service costs "
+"less than the trading it replaces, at every fee tested.\n\n"
+"Be honest about the two caveats on the slide if asked: it assumes the service removes the "
+"lost days entirely, and one-month recall tends to overstate losses. But it rests on a "
+"different survey question from willingness to pay, so the two corroborate each other rather "
+"than repeating the same answer.",
+
+# 14 gender
+"The gender finding, and it is sharper than it first looks. 72.7% of women lost trading days "
+"against 33.3% of men. Highly significant.\n\n"
+"The second half matters just as much: preferences do not differ. We tested across sex, "
+"market type, earnings, caregiving circumstances, unmet need and wellbeing, and corrected "
+"for testing seven subgroups at once. No group wants a different service.\n\n"
+"So this is not an argument for a women's service. One design serves everyone. What it "
+"removes is a cost women are currently absorbing and men largely are not.",
+
+# 15 WTP
+"The core result. Trained caregivers at one per five children is the single most valued "
+"feature, worth KES 48 a day. Meals KES 43. The long day KES 33. Proximity KES 26.\n\n"
+"The ordering is the useful part for budgeting: if something has to be cut, cut proximity "
+"before staffing.\n\n"
+"If asked how confident we are: the fee coefficient has a z of -12.7, which is very "
+"precisely estimated. That precision is the condition for converting preferences into "
+"shillings at all, and it is met comfortably. Intervals come from a 10,000-draw simulation "
+"rather than a normal approximation, because a ratio of two estimates is not normally "
+"distributed.",
+
+# 16 fee
+"The number the County most needs. Three measures, asked in three different ways, agree that "
+"the ceiling is about KES 100.\n\n"
+"Demand holds above 84% all the way to KES 50, then falls off a cliff between KES 100 and "
+"KES 130: half the market at 100, 14% at 130. That cliff is the planning constraint.\n\n"
+"The three measures are genuinely independent: a payment card, an open question, and the "
+"choice experiment. They were not derived from each other.",
+
+# 17 revenue
+"Follows directly from the last slide. Above KES 100 the users lost outweigh the extra "
+"revenue per user, so total revenue per place falls.\n\n"
+"That makes KES 100 the answer whether you are pricing for cost recovery or for coverage. "
+"Pricing above it loses on both.\n\n"
+"The payment terms are an operational point that gets overlooked: 83% want to pay daily and "
+"69% will not pay in advance. A monthly fee, however cheap per day, would exclude most of "
+"this market. Design the collection system for daily cash and M-Pesa.",
+
+# 18 governance
+"Two independent sources agree. Asked directly, traders name the County most often for all "
+"eleven governance functions. Asked indirectly through the choice experiment, they discount "
+"a private operator and a traders' committee against County management.\n\n"
+"The one arrangement they do not penalise is joint County and operator. If the County wants "
+"to contract an operator, that is the structure the evidence supports.\n\n"
+"The committee model starts behind. Worth saying directly if it is still on the table.",
+
+# 19 inclusion
+"Handle this carefully. The headline could be misread as traders not caring about inclusion, "
+"and that is not what it says.\n\n"
+"Traders place no fee value on accessibility. But 73% would require every market childcare "
+"space to accept children with disabilities. Supporting a standard while declining to fund it "
+"from your own pocket is a coherent position, and a normal one for a public good.\n\n"
+"Two limits to be straight about: only 4 respondents met the disability threshold, so the "
+"average says little about what that group needs; and 161 of 351 children were never screened "
+"because the screening question opens at age 2 while the study covers 0 to 3.\n\n"
+"The recommendation that follows is to mandate accessibility and fund it centrally, not to "
+"drop it.",
+
+# 20 measures
+"A technical slide, but it protects the findings. Include it if there are researchers or "
+"M&E staff present; skip it otherwise.\n\n"
+"The honest finding is the importance ratings. Twelve items, alpha 0.61, and they did not "
+"predict actual choices. So we do not rely on them. The choice experiment carries the "
+"preference evidence, and it is the stronger instrument because it forces trade-offs.\n\n"
+"The norms battery is not a scale either. Reported statement by statement. The higher alpha "
+"on the raw coding is an artefact of people agreeing with whatever they are read.",
+
+# 21 divider
+"Section break. Discussion.",
+
+# 22 discussion: demand vs supply
+"The central argument of the whole presentation. Three beats.\n\n"
+"Demand is established, and the current arrangement is failing children. Affordability is "
+"established, because traders already pay more in lost trading than any fee tested.\n\n"
+"The unresolved part is the one to dwell on: what traders value most, trained staff and "
+"meals and a thirteen-hour day, is also what costs most to provide. Whether the fee they "
+"will bear covers the service they want is precisely what the costing exercise would "
+"establish, and it was not done. That is the honest position and it should not be softened.",
+
+# 23 discussion: inclusion
+"This slide anticipates a misreading, so state the misreading first: someone will say the "
+"survey shows traders do not want to pay for inclusion, therefore do not fund it.\n\n"
+"Three reasons that does not follow, all on the slide. The most important is the third: half "
+"the children in the study were never screened for disability at all, because of a question "
+"routing fault. We are not measuring the thing properly.\n\n"
+"Land on the recommendation: mandate it as a licence condition, fund it centrally. That "
+"conclusion rests on the full sample of 315, not on the four respondents with disabilities.",
+
+# 24 decision table
+"The summary slide. If they take a photograph of one slide, it will be this one.\n\n"
+"Walk down the right-hand column only. Each row is a decision the County has to make and the "
+"evidence that bears on it.\n\n"
+"Note that every row here is from the survey. Nothing in this table requires the missing data "
+"sources, which is why these recommendations can be acted on now.",
+
+# 25 divider
+"Section break. Conclusions and recommendations.",
+
+# 26 conclusions
+"Five points, and point 4 is the one that matters most for what happens after this meeting.\n\n"
+"Points 1 to 3 are what the evidence supports. Point 4 is what it does not: nothing here "
+"establishes what a place costs, whether any site can be brought up to standard, or whether "
+"a committee could run anything.\n\n"
+"Point 5 is the sentence to leave hanging: the demand case is made, the supply case has not "
+"begun.",
+
+# 27 rec: service
+"Five concrete design decisions the County can take on this evidence today. Each traces to a "
+"specific finding, so if challenged on any one, the number is on an earlier slide.\n\n"
+"If pressed on which to protect under budget pressure: staffing. One trained carer per five "
+"children is the highest-valued feature in the study and the best return on spend.",
+
+# 28 rec: governance
+"Three recommendations, and the third is the one that will generate discussion.\n\n"
+"The surcharge is the only financing route in the survey that does not depend on the parent "
+"fee, and 73% of traders support it at a median KES 50 a day. That is a striking level of "
+"support for a charge on themselves, and it reflects how much the current arrangement is "
+"costing them.\n\n"
+"Expect Finance to ask whether stated support survives implementation. Fair challenge, and "
+"honestly we cannot answer it from this data. Flag it as something the county interviews "
+"should test.",
+
+# 29 divider
+"Section break. Evidence base. This is the section that determines what they can and cannot "
+"decide today.",
+
+# 30 sources
+"Say this plainly and without defensiveness. One of six planned data sources was collected.\n\n"
+"Not collected: all 31 key informant interviews, all 9 focus groups, all 9 facility "
+"assessments, the costing exercise and the policy review. Two of those, the costing template "
+"and the document review matrix, do not exist in a fieldable form, so they could not have "
+"been collected.\n\n"
+"Also flag the census screening. It was not recorded, so there is no denominator and no "
+"response rate. Every figure in this deck describes the 338 traders interviewed, not the "
+"trader population.",
+
+# 31 coverage
+"The coverage scoring is not a judgement call made after the fact. Each objective is scored "
+"against the outputs the proposal's own Table 1.1 promises for it, 1 if delivered, 0.5 if "
+"partly, 0 if absent. The reasons are recorded and can be shown.\n\n"
+"Objective (ii), demand and willingness to pay, is 88% complete. The other three are between "
+"12% and 33%.\n\n"
+"Be clear about what 38% measures: evidence that exists, not work done. The analysis on what "
+"was collected is complete. If someone reads it as a performance figure, correct that.",
+
+# 32 next steps
+"End on action rather than on the gap. These five steps are ordered by what unlocks the most "
+"for the least effort.\n\n"
+"The facility assessment is first because it is structured, needs no transcription, and is "
+"the only route to a defensible retrofit cost. The costing is second because without it the "
+"County cannot know whether the fee traders will bear covers the service.\n\n"
+"If asked how long: the instruments for four of these five exist and are ready to deploy. "
+"The analysis pipeline is built and will run on the new data without modification.",
+
+# 33 references
+"Reference slide. Leave it up during questions rather than presenting it.\n\n"
+"The full list, including software and the policy and legal framework, is in the References "
+"section of the written report.",
+
+# 34 close
+"Close on the split, because it is the fair summary.\n\n"
+"The County can set the fee and the service specification today on this evidence. KES 100 or "
+"below, daily payment, 06:00 to 19:00, trained caregivers at one per five children, meals "
+"provided, close to the stalls.\n\n"
+"Choosing a delivery model and committing a budget should wait for the facility assessment, "
+"the costing and the county interviews. Those three pieces of fieldwork are what stand "
+"between this study and a complete answer, and the instruments and analysis are ready for "
+"them.\n\n"
+"Then open for questions.",
+]
+
+if len(NOTES) != len(prs.slides._sldIdLst):
+    raise SystemExit(f"NOTES has {len(NOTES)} entries for "
+                     f"{len(prs.slides._sldIdLst)} slides; they must match.")
+for sl, text in zip(prs.slides, NOTES):
+    sl.notes_slide.notes_text_frame.text = text
+
+
 prs.save("out/Childcare_Study_County_Presentation.pptx")
-print(f"Written: out/Childcare_Study_County_Presentation.pptx  ({len(prs.slides._sldIdLst)} slides)")
+print(f"Written: out/Childcare_Study_County_Presentation.pptx  "
+      f"({len(prs.slides._sldIdLst)} slides, all with speaker notes)")

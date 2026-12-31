@@ -494,7 +494,8 @@ H2("4.1 Demand was established, and is already being met badly")
 P(paste0(
   "The most consequential finding is not the willingness-to-pay figure. It is that ", pct(stall),
   " of children aged 0 to 3 spend the trading day at a market stall, and that in three months ",
-  "a fifth of them fell ill enough to need treatment while there. The County is not deciding ",
+  figp("pct_child_illness", 0), " of them fell ill enough to need treatment while there. ",
+  "The County is not deciding ",
   "whether to create a market for childcare. It is deciding whether to replace an arrangement ",
   "that already exists and that is visibly failing children."))
 P(paste0(
