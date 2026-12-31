@@ -5,43 +5,58 @@ Gender-Responsive Childcare Services in Uasin Gishu County Markets*.
 
 ## Running it
 
-Open `fullstudy/` as the working directory in RStudio and run the scripts in
-order. Each writes its own report to `out/` and can be run on its own once
-`01_clean.R` has produced the cleaned data.
+Place the KoboToolbox export at `data/raw/data_raw.json`, open `fullstudy/` as the
+working directory in RStudio, and run:
 
 ```r
-source("R/01_clean.R")        # cleaning, harmonisation, de-identification, QA
-source("R/02_dce.R")          # design reconstruction and conditional logit
-source("R/03_descriptives.R") # descriptive analysis by objective
-source("R/04_wtp_ladder.R")   # payment card, demand and revenue schedule
-source("R/05_reliability.R")  # Cronbach's alpha, construct validity
-source("R/06_report.R")       # findings report as a Word document
-source("R/07_inclusion_note.R") # note to the county on Objective (iii)
-source("R/08_section_h_addendum.R") # addendum protocol and instrument
-source("R/09_addendum_analysis.R")  # analysis of the addendum, once fielded
-source("R/10_qual_readiness.R")     # readiness and coverage of the qualitative set
-source("R/11_qual_analysis.R")      # facility audit, KIIs and FGDs, once fielded
-source("R/13_build_reports.R")      # a Word report per analysis
-source("R/14_figures.R")            # the three charts
+source("R/99_run_all.R")
 ```
+
+That runs every script in dependency order, stops at the first failure rather
+than leaving a mix of old and new output, records the R and package versions in
+`out/environment.txt`, and finishes by checking that every document agrees.
+It takes about half a minute.
+
+To run a step on its own, the order is:
+
+```r
+source("R/01_clean.R")        # cleaning, de-identification, quality report
+source("R/02_dce.R")          # design reconstruction, conditional logit, WTP
+source("R/15_coverage.R")     # objective coverage against the proposal
+source("R/03_descriptives.R") # descriptive analysis by objective
+source("R/04_wtp_ladder.R")   # payment card, demand and revenue schedules
+source("R/05_reliability.R")  # Cronbach's alpha, construct validity
+source("R/14_figures.R")      # the ten figures
+source("R/06_report.R")       # findings report
+source("R/13_build_reports.R")# a Word report per analysis
+```
+
+`R/00_labels.R` and `R/00_figures.R` are sourced by the others and are not run
+directly. `00_figures.R` reads what `01` and `02` produce, so those two come
+first; it says so rather than failing on a missing file.
 
 Then, from a shell:
 
 ```sh
-python3 tools/build_deck.py                  # results, findings and discussion deck
+python3 tools/build_deck.py                  # the county presentation
 python3 tools/build_missing_instruments.py   # the four instruments the plan needs
 python3 tools/build_instrument_guide.py      # a readable Word version of those four
 python3 tools/check_alignment.py             # verify every document agrees
 ```
 
-`09_addendum_analysis.R` exits with a message if no addendum export is present,
-which is the expected state until fieldwork happens.
+## Reproducibility
 
-`tools/build_addendum_xlsform.py` writes the deployable Kobo form. Run it from
-`fullstudy/` with `python3 tools/build_addendum_xlsform.py`.
+Given the same `data/raw/data_raw.json`, every number reproduces exactly. The
+scripts that use randomness fix their seeds: `set.seed(20261219)` for the
+Krinsky-Robb draws in `02_dce.R`, `06_report.R` and `14_figures.R`, and seed
+`20260918` for the coordinate exchange that generated the design.
+`out/environment.txt`, written by the run-all script, records the R version,
+platform, locale and the version of every package used.
 
-`R/00_labels.R` is sourced by the others and reads the deployed form's own
-choice lists, so output carries the labels traders were read rather than codes.
+No figure in any report or slide is typed in by hand. `R/00_figures.R` computes
+all of them once to `out/figures.csv`, and every report, note and the deck read
+from that file. `tools/check_alignment.py` verifies across all fifteen
+documents and exits non-zero on a contradiction.
 
 ## Packages
 
@@ -178,9 +193,11 @@ deployed form.
 | `out/05_reliability_report.txt` | Reliability and validity |
 | `out/tables/*.csv` | Tables for the report and the options appraisal |
 | `out/Childcare_Study_Findings_Report.docx` | Findings report, with three figures |
-| `out/Childcare_Study_Results_and_Findings.pptx` | 21-slide results, findings and discussion deck |
+| `out/Childcare_Study_County_Presentation.pptx` | 27-slide presentation to the County Government |
 | `out/reports/*.docx` | A Word report for each analysis |
-| `out/figures/*.png` | The three charts |
+| `out/figures/*.png` | The ten figures |
+| `out/15_coverage_report.txt` | Objective coverage, scored with the reasons |
+| `out/environment.txt` | R and package versions for the last full run |
 | `out/figures.csv` | Every headline figure, the single source of truth |
 | `out/instruments/*.xlsx` | The four new instruments as deployable XLSForms |
 | `out/Four_New_Instruments.docx` | Readable version of those four, for briefing |

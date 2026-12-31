@@ -1,0 +1,21 @@
+Generated : 2026-12-31 10:32:57 UTC
+R         : R version 4.3.3 (2024-02-29)
+Platform  : x86_64-pc-linux-gnu (64-bit)
+Locale    : C.UTF-8
+
+Packages:
+  jsonlite    1.8.8
+  survival    3.5.8
+  sandwich    3.1.0
+  lmtest      0.9.40
+  psych       2.4.1
+  MASS        7.3.60.0.1
+  officer     0.6.4
+  flextable   0.9.4
+  png         0.1.8
+
+Seeds are fixed in the scripts that use randomness:
+  02_dce.R, 06_report.R, 14_figures.R   set.seed(20261219)  Krinsky-Robb draws
+  R/dce design generation               seed 20260918       coordinate exchange
+
+Given the same data/raw/data_raw.json, every number in out/ reproduces exactly.

@@ -1,0 +1,92 @@
+OBJECTIVE COVERAGE AGAINST THE PROPOSAL
+Developing Gender-Responsive Childcare Services in Uasin Gishu County Markets
+Generated: 31 December 2026, 10:32
+
+==============================================================================
+1.  METHOD
+==============================================================================
+Each objective in Table 1.1 of the proposal promises a set of outputs. Those
+outputs are the components scored here, so the list is the proposal's and not
+one chosen afterwards to suit the result.
+
+  1    the output exists and is defensible
+  0.5  part of it exists, and what is missing is stated
+  0    no evidence for it was collected
+
+An objective's coverage is the mean of its components. The study figure is the
+mean across the four objectives, which weights each objective equally rather
+than by how many outputs it happens to have.
+
+This measures evidence that exists, not work done. The analysis on what was
+collected is complete; the gap is fieldwork.
+
+==============================================================================
+2.  COMPONENT SCORES
+==============================================================================
+
+(i) Feasibility and implementation readiness
+--------------------------------------------
+  [0.0]  Infrastructure readiness profile per market
+         Needs the facility audit of 9 spaces. No audit has been carried out.
+  [0.0]  Regulatory gaps
+         Needs the review of ECDE, public health, finance and county by-laws. No review matrix exists.
+  [0.0]  Workforce capacity
+         Needs the county officer and provider interviews. None conducted.
+  [0.5]  Management capacity per operator model
+         Traders' preference between operator models is measured, and it is one input. Whether each operator could actually run the service needs the market master, committee chair and provider interviews, which are absent.
+  ---- coverage 12% (0.5 of 4) ----
+
+(ii) Demand, preferences and willingness to pay
+-----------------------------------------------
+  [0.5]  Share of traders who would use the service
+         Uptake is measured at nine fee levels. The census screening was not recorded, so there is no denominator and no response rate: the share is of those interviewed, not of eligible traders.
+  [1.0]  Preference weights
+         Conditional logit on 315 respondents, 1,890 choice tasks, clustered standard errors.
+  [1.0]  Willingness to pay for each attribute
+         Cost coefficient negative and precisely estimated, so WTP is reported for all seven attributes with Krinsky-Robb intervals.
+  [1.0]  Uptake simulation
+         Demand and revenue schedules at each fee level from the payment card.
+  ---- coverage 88% (3.5 of 4) ----
+
+(iii) Inclusion for caregivers and children with disabilities
+-------------------------------------------------------------
+  [0.5]  Barriers and design requirements
+         Barriers are measured on all 338 respondents. Design requirements need the two caregiver focus groups and the disability representative interviews, none of which were held.
+  [0.0]  Subgroup willingness to pay for accessible, disability-trained care
+         4 respondents met the disability threshold and 5 reported a child with one. No subgroup model is estimable. 161 of 351 children were never screened, because the child screen opens only at age 2.
+  [0.0]  Inclusion standards
+         Needs the accessibility audit and the disability representative interviews. Neither exists.
+  ---- coverage 17% (0.5 of 3) ----
+
+(iv) Models balancing feasibility, demand and sustainability
+------------------------------------------------------------
+  [0.0]  Cost per child-day
+         Needs the costing template, completed per market and per provider from records. Drafted as Section L but never fielded, and it depends on the facility audit for capital figures.
+  [0.5]  Subsidy needed at KES 30, 60, 100 and 150
+         The revenue side is known at each fee. The cost side is not, and subsidy is the difference, so the figure cannot be completed.
+  [0.5]  Ranked policy options
+         Options can be ranked on trader demand and acceptability. Ranking on feasibility and cost needs objectives (i) and (iv), which are absent.
+  ---- coverage 33% (1.0 of 3) ----
+
+==============================================================================
+3.  SUMMARY
+==============================================================================
+  Objective                                                  coverage   components
+  --------------------------------------------------------------------------------
+  (ii) Demand, preferences and willingness to pay                 88%            4
+  (iv) Models balancing feasibility, demand and sustainabili      33%            3
+  (iii) Inclusion for caregivers and children with disabilit      17%            3
+  (i) Feasibility and implementation readiness                    12%            4
+  --------------------------------------------------------------------------------
+  Study as a whole                                                38%
+
+  One of the six data sources in the proposal has been collected. The
+  trader survey answers objective (ii) almost fully and contributes to the
+  trader side of (iii) and (iv). Objective (i) rests almost entirely on
+  fieldwork that has not happened: its only score comes from traders'
+  stated preference between operator models, which is one input to
+  management capacity and not a reading of whether any operator could run
+  the service.
+
+out/tables/t18_objective_coverage.csv   component scores with reasons
+data/coverage.rds                       read by the report and the deck
